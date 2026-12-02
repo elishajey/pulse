@@ -1,0 +1,575 @@
+<title>AI SEC Pulse</title>
+<meta name="description" content="법·컴플라이언스 모니터링, AI 보안·서비스 동향 3선(도해), 솔루션·컨퍼런스 안내를 담은 일일 브리핑 — 2026-09-04 호">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --bg: #e9edf1;
+    --paper: #ffffff;
+    --paper-2: #f5f7f9;
+    --ink: #17202c;
+    --ink-soft: #3c4858;
+    --muted: #62707f;
+    --line: #d7dee5;
+    --line-strong: #b6c0cb;
+    --accent: #0d7c86;
+    --accent-soft: #d2eaeb;
+    --acq: #ad5019;
+    --new: #2d7a4d;
+    --flag: #916b00;
+    --hi: #b4381f;        /* importance high */
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1016;
+      --paper: #151c25;
+      --paper-2: #1a222d;
+      --ink: #e6ebf1;
+      --ink-soft: #b7c1cd;
+      --muted: #8a96a5;
+      --line: #29323d;
+      --line-strong: #3a4551;
+      --accent: #3cb8c3;
+      --accent-soft: #102f35;
+      --acq: #d9853f;
+      --new: #5bad7c;
+      --flag: #d5aa3d;
+      --hi: #e07a5f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1016; --paper: #151c25; --paper-2: #1a222d;
+    --ink: #e6ebf1; --ink-soft: #b7c1cd; --muted: #8a96a5;
+    --line: #29323d; --line-strong: #3a4551;
+    --accent: #3cb8c3; --accent-soft: #102f35;
+    --acq: #d9853f; --new: #5bad7c; --flag: #d5aa3d; --hi: #e07a5f;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.62; -webkit-font-smoothing: antialiased;
+  }
+  .mail { max-width: 680px; margin: 0 auto; padding: 28px 16px 80px; }
+  .envelope {
+    background: var(--paper-2); border: 1px solid var(--line);
+    border-radius: 4px; padding: 10px 14px; margin-bottom: 14px;
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted);
+  }
+  .envelope b { color: var(--ink-soft); font-weight: 600; }
+
+  .sheet {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(20,28,40,.05), 0 14px 40px -20px rgba(20,28,40,.22);
+  }
+
+  header.rpt {
+    padding: 30px 28px 22px; border-bottom: 3px solid var(--ink);
+  }
+  header.rpt .brandline {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+  }
+  header.rpt h1 {
+    font-family: "Archivo", sans-serif; font-weight: 700;
+    font-size: 2rem; letter-spacing: -.02em; margin: 8px 0 6px;
+  }
+  header.rpt .date {
+    font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft);
+  }
+  header.rpt .cadence {
+    margin-top: 12px; font-size: 12.5px; color: var(--muted);
+  }
+  header.rpt .byline {
+    text-align: right; margin: 10px 0 0; font-family: "IBM Plex Mono", monospace;
+    font-size: 11px; color: var(--muted);
+  }
+
+  section.blk { padding: 26px 28px; border-top: 1px solid var(--line); }
+  section.blk:first-of-type { border-top: 0; }
+  .sec-tag {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px;
+  }
+  .sec-no {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 12px;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: 1px 6px;
+  }
+  .sec-tag h2 {
+    font-family: "Archivo", sans-serif; font-weight: 700; font-size: 1.2rem;
+    letter-spacing: -.01em; margin: 0;
+  }
+  .sec-lede { margin: 0 0 18px; font-size: .9rem; color: var(--muted); }
+  .board-link { margin: 0 0 16px; margin-left: 31.2px; font-size: .85rem; }
+  .board-link a {
+    color: var(--accent); font-weight: 600; text-decoration: none;
+    background: var(--accent-soft); padding: 3px 10px; border-radius: 4px; display: inline-block;
+  }
+  .board-link a::after { content: " ↗"; font-weight: 400; }
+  /* §1 카드가 0건인 날 — "오늘의 뉴스 없음"(2026-10-12 사용자 요청). */
+  .no-news { margin: 0 0 4px; margin-left: 31.2px; font-size: .9rem; color: var(--muted); }
+
+  /* ---- section 1 : compliance items ---- */
+  .item { padding: 14px 0; border-top: 1px dashed var(--line); }
+  .item:first-child { border-top: 0; padding-top: 0; }
+  .item .row1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .badge {
+    font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .05em;
+    padding: 1px 6px; border-radius: 2px; border: 1px solid currentColor; white-space: nowrap;
+  }
+  .b-new { color: var(--new); }
+  .b-upd { color: var(--accent); }
+  .b-hold { color: var(--muted); }
+  .b-t1 { color: var(--accent); }
+  .b-t2 { color: var(--ink-soft); }
+  .b-t3 { color: var(--flag); }
+  .jur {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted);
+  }
+  .item h3 {
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 1.05rem;
+    margin: 6px 0 4px;
+  }
+  .item p { margin: 0; font-size: .82rem; color: var(--ink-soft); }
+  .item .src {
+    margin-top: 5px; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--muted);
+  }
+  .item .src a { color: var(--accent); word-break: break-all; }
+
+  /* ---- 자세히 보기 드롭다운 (§1·§2 공용) ---- */
+  .more { margin-top: 8px; }
+  .more > summary {
+    cursor: pointer; font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    font-weight: 600; color: var(--accent); list-style: revert;
+  }
+  .more > summary::marker { color: var(--accent); }
+  .more-body {
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+    font-size: .82rem; color: var(--ink-soft);
+  }
+  .more-body p { margin: 0 0 8px; }
+  .more-body p:last-child { margin-bottom: 0; }
+
+  .quiet-note {
+    margin-top: 16px; padding: 10px 12px; background: var(--paper-2);
+    border-left: 3px solid var(--line-strong); font-size: .84rem; color: var(--muted);
+  }
+
+  /* ---- section 2 : trend cards with figures ---- */
+  .trend-card { padding: 20px 0; border-top: 1px solid var(--line); }
+  .trend-card:first-of-type { border-top: 0; padding-top: 4px; }
+  .tc-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .imp {
+    font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .04em;
+    padding: 1px 6px; border-radius: 2px;
+  }
+  .imp-high { background: transparent; color: var(--hi); border: 2px solid var(--hi); font-weight: 700; }
+  .imp-mid { background: #0d7c86; color: #fff; }
+  .trend-card h3 {
+    font-family: "Archivo", sans-serif; font-weight: 600; font-size: 1.05rem;
+    letter-spacing: -.005em; margin: 0 0 6px;
+  }
+  .trend-card > p { margin: 0 0 14px; font-size: .89rem; color: var(--ink-soft); }
+  figure {
+    margin: 0; background: var(--paper-2); border: 1px solid var(--line);
+    border-radius: 3px; padding: 14px 12px 8px;
+  }
+  figure .scroll-x { overflow-x: auto; }
+  svg.dg { display: block; width: 100%; height: auto; color: var(--ink); min-width: 520px; }
+  figcaption {
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+    font-size: .8rem; color: var(--muted);
+  }
+  figcaption .src { font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+
+  .take { color: var(--accent); }
+
+  /* svg helpers */
+  .s-box { fill: var(--paper); stroke: var(--line-strong); stroke-width: 1.4; }
+  .s-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+  .s-lab { fill: var(--ink); font-family: "IBM Plex Sans", sans-serif; font-size: 12px; }
+  .s-sub { fill: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .02em; }
+  .s-arw { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+  .s-axis { stroke: var(--line-strong); stroke-width: 1.4; }
+  .s-tick { fill: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+  .dot-acq { fill: var(--acq); }
+  .dot-new { fill: var(--new); }
+  .t-acq { fill: var(--acq); color: var(--acq); }
+  .t-new { fill: var(--new); color: var(--new); }
+  .t-accent { fill: var(--accent); color: var(--accent); }
+  .node-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .head-mut { fill: var(--muted); }
+  .head-acc { fill: var(--accent); }
+  .link-acc { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+
+  /* ---- section 3 : solutions + events ---- */
+  .sub-h {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin: 18px 0 8px;
+  }
+  .sub-h:first-child { margin-top: 0; }
+  .sol { padding: 10px 0; border-top: 1px dashed var(--line); font-size: .88rem; }
+  .sol:first-of-type { border-top: 0; }
+  .sol b { font-weight: 600; }
+  .sol .m { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10.5px; }
+
+  .evt {
+    display: grid; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center;
+    padding: 12px 0; border-top: 1px dashed var(--line);
+  }
+  .evt:first-of-type { border-top: 0; }
+  .evt .when {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--accent);
+  }
+  .evt .name { font-weight: 600; font-size: .92rem; margin: 2px 0 2px; }
+  .evt .where { font-size: .82rem; color: var(--muted); }
+  .apply {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .04em;
+    text-decoration: none; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; white-space: nowrap;
+  }
+  .apply:hover { background: var(--accent-soft); }
+
+  footer.rpt-foot {
+    padding: 20px 28px 26px; border-top: 3px solid var(--ink);
+    font-size: .8rem; color: var(--muted);
+  }
+  footer.rpt-foot p { margin: 0 0 6px; }
+  footer.rpt-foot code { font-family: "IBM Plex Mono", monospace; font-size: .76rem; color: var(--ink-soft); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 10px 0; }
+  .legend span { font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+  .tgrade { color: var(--muted); font-size: 42%; }
+
+  /* ---- 해시태그(2026-09-17 사용자 요청) — 카드마다 근거 아래 국가·회사유형·법규명·AI사명/모델명·
+     보안용어를 인스타그램 스타일 해시태그로 노출. data-type 속성은 화면에 안 보이지만 나중에
+     이 데이터를 파싱해 체인으로 엮을 때 카테고리를 바로 구분하도록 남겨둔다. ---- */
+  .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 9px; }
+  .tag { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 600; }
+  .tag-country { color: var(--accent); }
+  .tag-org { color: var(--flag); }
+  .tag-law { color: var(--acq); }
+  .tag-ai { color: var(--new); }
+  .tag-security { color: var(--hi); }
+
+  a { color: var(--accent); }
+  @media (max-width: 560px) {
+    .evt { grid-template-columns: 1fr; }
+    header.rpt h1 { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="mail">
+
+  <div class="envelope">
+    <div>제목 &nbsp; <b>AI SEC Pulse (2026-12-03)</b></div>
+    <div>발송 &nbsp; 매일 오전 10:00 (KST) &nbsp;·&nbsp; 수신자: AI 보안·컴플라이언스 담당</div>
+  </div>
+
+  <div class="sheet">
+
+    <header class="rpt">
+      <div class="brandline">Daily Briefing</div>
+      <h1>AI SEC Pulse</h1>
+      <div class="date">2026년 12월 3일 목요일 · No. 090</div>
+      <p class="byline">reported by elishaJEY</p>
+    </header>
+
+    <!-- ============ 1 ============ -->
+    <section class="blk">
+      <div class="sec-tag"><span class="sec-no">1</span><h2>법 &middot; 컴플라이언스 모니터링</h2></div>
+      <p class="board-link"><a href="https://elishajey.github.io/ai-compliance-board/">AI SEC Compliance Dashboard</a></p>
+
+      <div class="item">
+        <div class="row1">
+          <span class="badge b-hold">계류 &middot; 상태 유지</span>
+          <span class="jur">한국</span>
+        </div>
+        <h3>AI 기본법 과태료 유예를 더 늘릴지 정부가 저울질한다 &mdash; 쟁점은 고영향 AI 하나로 좁혀졌다</h3>
+        <p>AI 기본법을 어겨도 조사와 과태료를 받지 않는 기간이 내년 초 끝나는데, 과학기술정보통신부가 이 기간을 더 늘릴지 검토하고 있습니다<sub class="tgrade">[T2]</sub>. 11월 25일 비공개 회의를 열어 의견을 모았고, 연장 여부와 기간은 아직 정하지 않았으며 현행 유지도 선택지로 남아 있습니다<sub class="tgrade">[T2]</sub>. 쟁점은 <b>고영향 AI</b> 하나입니다. 생성형 AI 표시 의무는 이미 자리를 잡았지만 고영향 AI의 안전성 확보 의무는 해당 여부부터 사업자가 스스로 판단해야 해서 기준이 흔들립니다<sub class="tgrade">[T2]</sub>. 과기정통부 AI 기본법 지원창구에 들어온 상담 552건 가운데 19.6%가 "우리 서비스가 고영향 AI냐"는 질문이었습니다<sub class="tgrade">[T2]</sub>. 제도개선 공청회는 12월 중하순으로 준비 중이고 날짜는 공개되지 않았습니다<sub class="tgrade">[T2]</sub>.<br><br>같은 AI 제품 하나에 소관이 다른 평가가 겹겹이 적용되는 구조도 함께 지적됐습니다<sub class="tgrade">[T2]</sub>. 8월 시행된 「인공지능·데이터 기반 행정 촉진법」은 공공기관이 AI를 도입할 때 영향평가를 요구합니다<sub class="tgrade">[T2]</sub>. 개인정보보호위원회는 AI 개발용 개인정보 처리 특례의 위험요인 평가 기준을 만들고 있습니다<sub class="tgrade">[T2]</sub>. 방송통신위원회는 서비스 유형과 위험 수준으로 의무를 나누는 AI 이용자보호법을 추진합니다<sub class="tgrade">[T2]</sub>. 통신사와 플랫폼 사업자는 하나의 AI 서비스를 세 기관의 서로 다른 서식으로 각각 소명해야 할 수 있습니다<sub class="tgrade">[T2]</sub>. 과태료 유예 중에 세부 지침이 늦어지면 준수가 오히려 더 어려워진다는 지적이 법률 실무에서 나왔습니다<sub class="tgrade">[T2]</sub>.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; 유예가 연장돼도 고영향 AI 자체판정 근거 문서는 지금 만들어야 합니다. 연장은 제재 유예일 뿐 의무 면제가 아닙니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>유예의 법적 성격</b> &mdash; 계도기간은 법령에 근거한 의무 유예가 아니라 사실조사와 과태료 부과를 당분간 자제하겠다는 정부의 운영 방침입니다<sub class="tgrade">[T2]</sub>. 그래서 의무 자체는 2026년 1월 22일 시행일부터 이미 효력이 있습니다<sub class="tgrade">[T2]</sub>. 인명사고나 인권 침해 같은 중대한 문제가 생기면 유예 중에도 예외적으로 사실조사를 할 수 있습니다<sub class="tgrade">[T2]</sub>. 과기정통부는 당초 최소 1년을 운영하면서 해외 동향과 기술 발전을 보고 추가 연장을 검토하겠다고 밝혔습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>적용대상이 갈리는 지점</b> &mdash; <b>생성형 AI 표시 의무</b>는 결과물에 AI 산출임을 알리는 의무로 서비스 제공자 전반에 적용됩니다<sub class="tgrade">[T2]</sub>. <b>고영향 AI 책무</b>는 의료 진단·채용·대출 심사·교통·공공서비스처럼 생명과 기본권에 영향을 주는 영역에서 AI를 쓰는 사업자에게 적용됩니다<sub class="tgrade">[T2]</sub>. 두 의무를 섞어 읽으면 안 됩니다. 같은 모델이라도 쓰는 목적과 의사결정 개입 정도에 따라 한쪽만 적용되거나 둘 다 적용되지 않을 수 있습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>업계가 갈린 이유</b> &mdash; 유예를 길게 가져가면 실제 집행 사례가 안 쌓여 기업이 준수 동기를 잃는다는 주장이 나옵니다<sub class="tgrade">[T2]</sub>. 업계 관계자는 현행법의 집행력이 약하고 의무 위반에 직접 과태료를 매기는 조항이 없다는 점을 들었습니다<sub class="tgrade">[T2]</sub>. 반대로 고영향 AI가 초래할 위험의 중대성을 들어 집행을 서둘러야 한다는 의견도 함께 제기됐습니다<sub class="tgrade">[T2]</sub>. 공공 AI 전문가는 공공 AI 서비스 다수가 고영향에 해당할 수 있어 공공조달 적용 범위를 정리해야 한다고 했습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>프레임워크로 보면</b> &mdash; 사업자가 1차 판정을 하고 당국이 확인하는 이 구조는 ISO/IEC 42001이 요구하는 AI 영향평가 기록과 바로 이어집니다<sub class="tgrade">[T3]</sub>. 판정 근거와 재검토 주기를 경영시스템 문서로 남겨 두면 세 기관의 서식 요구를 한 번에 대응할 수 있습니다. 다만 세 법령이 ISO 42001을 인용한 것은 아니어서 이 연결은 제 판단입니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>규제가 왜 사례를 참조하나</b> &mdash; 보도는 AI 위험의 실제 사례로 두 건을 들었습니다. 하나는 3월 미국 도로교통안전국이 완전자율주행 기능을 쓰는 테슬라 차량 약 320만 대로 안전 조사를 확대한 건입니다<sub class="tgrade">[T2]</sub>. 다른 하나는 Workday의 AI 채용 연령차별 집단소송으로, 참가자가 지난달 기준 1만 5,000명을 넘었습니다<sub class="tgrade">[T2]</sub>. 두 사례 모두 고영향 AI 영역에서 사후 분쟁이 어떤 규모로 커지는지 보여 줍니다.</p>
+          <p><b>국내 사업자가 받는 영향</b> &mdash; 고영향 AI 확인 절차는 시행령 제정안 기준으로 기본 30일이고 1회 30일 연장할 수 있습니다<sub class="tgrade">[T3]</sub>. 신규 서비스 출시 일정을 잡을 때 최대 60일을 미리 비워 둬야 합니다. 통신사와 플랫폼 사업자는 상담 창구에 들어온 19.6%와 같은 질문을 자체 서비스 목록에 먼저 적용해 보면 공청회 의견 제출에도 유리합니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; 운영 중인 AI 서비스 목록에 고영향 해당 여부를 적고, 아니라고 본 근거까지 한 줄씩 남깁니다. &#9313; 해당한다고 본 서비스는 안전성 확보 조치와 사람의 관리·감독 기록을 지금부터 쌓습니다. 유예는 제재만 미루는 것입니다. &#9314; 「인공지능·데이터 기반 행정 촉진법」 영향평가, 개인정보위 위험요인 평가, 방통위 이용자보호법안의 요구 항목을 한 표로 모아 중복 입력을 줄입니다. &#9315; 12월 중하순 제도개선 공청회 공고를 과기정통부 게시판에서 확인하고 의견서 초안을 준비합니다.</p>
+        </div></details>
+        <div class="src">근거: <a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=720018">디지털투데이</a> &middot; <a href="https://www.ddaily.co.kr/page/view/2026112418085132281">디지털데일리</a> &middot; 조문: <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=268543">국가법령정보센터 AI 기본법</a> &middot; 공고: <a href="https://www.moleg.go.kr/lawinfo/makingList.mo">법제처 입법예고 목록</a></div>
+        <div class="tags"><span class="tag tag-country" data-type="country">#한국</span><span class="tag tag-org" data-type="org">#정부기관</span><span class="tag tag-org" data-type="org">#통신사</span><span class="tag tag-org" data-type="org">#플랫폼사</span><span class="tag tag-law" data-type="law">#AI기본법</span><span class="tag tag-law" data-type="law">#ISO42001</span><span class="tag tag-security" data-type="security">#고영향AI</span></div>
+      </div>
+
+      <div class="item">
+        <div class="row1">
+          <span class="badge b-new">신규</span>
+          <span class="jur">일본</span>
+        </div>
+        <h3>일본이 AI 활용을 막는 법령 1만 6,000여 건을 한꺼번에 재점검한다 &mdash; 공정표는 2027년 3월까지 나온다</h3>
+        <p>일본 정부가 AI 활용을 가로막는 법령과 제도를 고치는 공정표를 2027년 3월까지 만들기로 했습니다<sub class="tgrade">[T2]</sub>. 교도통신이 12월 2일 보도했고, 재점검 대상은 법령과 관련 규칙 1만 6,000건이 넘습니다<sub class="tgrade">[T2]</sub>. 사람이 하던 업무를 AI가 보조하거나 대체하도록 하는 지침도 같은 달까지 정합니다<sub class="tgrade">[T2]</sub>. 기하라 관방장관과 후루카와 디지털상이 공동의장을 맡은 회의에서 중간 정리안을 제시하는 방식으로 진행됩니다<sub class="tgrade">[T2]</sub>. 2030년까지 인력 부족 같은 사회 과제를 AI로 풀겠다는 목표가 배경입니다<sub class="tgrade">[T2]</sub>.<br><br>이번 공정표는 AI 보안을 규율하는 내용이 아니라 규제 완화 성격입니다<sub class="tgrade">[T2]</sub>. 다만 11월 말 정부가 정리한 AI 추진법 개정안은 방향이 반대입니다. 고성능 AI 개발 기업에 사고 보고 의무를 지우고 응하지 않으면 벌칙을 매기는 내용으로, 의견공모를 거쳐 2027년 통상국회 제출을 목표로 합니다<sub class="tgrade">[T2]</sub>. 같은 달에 완화 공정표와 보고 의무 신설이 함께 추진되는 셈입니다.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; 일본에 AI 서비스를 내보내는 곳은 완화 쪽보다 사고 보고 의무 쪽 일정을 먼저 챙겨야 합니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>무엇을 손보나</b> &mdash; 대상은 AI로 대체할 수 있는 업무 영역을 먼저 추려 순차적으로 손보는 방향입니다<sub class="tgrade">[T2]</sub>. 사람이 직접 확인하거나 입회해야 한다고 정한 조항, 서면과 대면을 전제한 절차가 주된 후보로 거론됩니다<sub class="tgrade">[T3]</sub>. 조문 단위의 구체적 대상 목록은 아직 공개되지 않았습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>보안 측면</b> &mdash; 사람의 확인 의무를 AI로 바꾸면 그 지점이 그대로 신뢰 경계가 됩니다<sub class="tgrade">[T3]</sub>. OWASP Top 10 for LLM Applications 2025의 LLM06(과도한 권한 부여)이 겨냥하는 위험이 제도 차원에서 넓어집니다. 다만 공정표가 이 항목을 인용한 것은 아니어서 이 연결은 제 판단입니다<sub class="tgrade">[T3]</sub>. 국내 「에이전틱 AI 제로트러스트 안내서」가 작업 위임 지점마다 검증을 요구하는 것과 같은 성격의 문제입니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>개정안 쪽 일정</b> &mdash; AI 추진법은 지금 벌칙 규정과 강제 적합성평가가 없고 행정지도와 공표로 집행합니다<sub class="tgrade">[T2]</sub>. 개정안이 그대로 통과되면 사이버공격에 쓰일 수 있는 결함도 보고 대상에 들어갑니다<sub class="tgrade">[T2]</sub>. 지난 11월 27일 호에서 다룬 이 개정 준비가 완화 공정표와 같은 회의 틀에서 함께 진행된다는 사실이 이번에 확인됐습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>EU와 다른 길</b> &mdash; EU는 디지털 옴니버스로 고위험 AI 의무 적용일을 2027년 12월과 2028년 8월로 미뤘습니다<sub class="tgrade">[T1]</sub>. 미루는 대상은 의무 자체이고, 일본은 의무를 가로막는 기존 법령을 손보는 쪽입니다<sub class="tgrade">[T2]</sub>. 둘은 같은 완화로 보이지만 건드리는 층위가 다릅니다.</p>
+          <p><b>국내 사업자가 받는 영향</b> &mdash; 일본에 AI 제품을 공급하는 곳은 사고 보고 체계를 먼저 갖춰야 합니다<sub class="tgrade">[T3]</sub>. 어느 사건이 보고 대상인지 판정 기준과 기한은 의견공모안에 담길 가능성이 큽니다<sub class="tgrade">[T3]</sub>. 국내 AI 기본법의 안전성 확보 의무 기록을 그대로 재활용할 수 있도록 서식을 정리해 두면 대응 비용이 줄어듭니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; 일본 매출이 있는 AI 제품에 사고 정의와 보고 기한, 담당자를 적은 절차서가 있는지 확인합니다. &#9313; 사람의 확인 절차를 AI로 바꾼 자사 업무가 있으면 그 지점의 권한 범위와 승인 경계를 다시 봅니다. &#9314; 2027년 3월 공정표와 통상국회 제출안 두 일정을 규제 추적 목록에 함께 올립니다.</p>
+        </div></details>
+        <div class="src">근거: <a href="https://ryukyushimpo.jp/kyodo/entry-5624493.html">교도통신</a> &middot; <a href="https://www.tokyo-np.co.jp/article/532237">도쿄신문</a> &middot; 조문: <a href="https://laws.e-gov.go.jp/law/507AC0000000053">e-Gov AI 추진법</a> &middot; 회의자료: <a href="https://www8.cao.go.jp/cstp/ai/index.html">내각부 AI 전략</a></div>
+        <div class="tags"><span class="tag tag-country" data-type="country">#일본</span><span class="tag tag-country" data-type="country">#EU</span><span class="tag tag-org" data-type="org">#정부기관</span><span class="tag tag-law" data-type="law">#AI추진법</span><span class="tag tag-law" data-type="law">#OWASP_LLM_Top10</span><span class="tag tag-security" data-type="security">#과도한권한부여</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 2 ============ -->
+    <section class="blk">
+      <div class="sec-tag"><span class="sec-no">2</span><h2>AI 보안 &middot; 서비스 동향 3선</h2></div>
+
+      <div class="trend-card">
+        <div class="tc-meta">
+          <span class="imp imp-high">중요도 높음</span>
+          <span class="badge">당국 경보</span>
+        </div>
+        <h3>CISA가 AI 공격 프레임워크 5종을 이름까지 적어 경보를 냈다 &mdash; 연방기관과 기반시설 침해에 이미 여러 건 대응했다</h3>
+        <p>미국 CISA가 11월 30일 경보를 내고, AI 에이전트가 공격 단계를 자동화하는 도구를 쓴 침해에 실제로 여러 건 대응했다고 밝혔습니다<sub class="tgrade">[T1]</sub>. 피해 범위는 연방 민간기관, 주·지방·부족·준주 정부, 기반시설 운영사입니다<sub class="tgrade">[T1]</sub>. 지목한 도구는 <b>ARTEX</b>·<b>Cairn</b>·PentAGI·HexStrike·Cyber Strike AI 다섯 가지입니다<sub class="tgrade">[T1]</sub>. CISA는 이 도구가 공격 기법이나 노리는 취약점을 바꾸지는 않고, 같은 공격을 더 빠르게 더 많은 표적에 동시에 퍼붓게 만든다고 지적했습니다<sub class="tgrade">[T1]</sub>. 패치 우선순위는 BOD 26-04를 기준으로 삼으라고 안내했습니다<sub class="tgrade">[T1]</sub>.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; 지난 11월 29일 호에서 다룬 ARTEX 사용 조직 지목이 이번에 당국의 공식 경보로 올라왔습니다. 인터넷에 노출된 자산 목록부터 다시 뽑아야 합니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>경보가 말하는 것과 말하지 않는 것</b> &mdash; CISA는 2026년 11월 기준으로 다수의 관련 사고에 대응했다고만 적고 피해 기관 수와 공격 주체는 밝히지 않았습니다<sub class="tgrade">[T1]</sub>. 캐나다 사이버보안센터가 경보 작성에 참여했고, 영국 NCSC의 에이전틱 공격 경보와 FBI의 ARTEX 플래시, 구글과 마이크로소프트의 위협 분석 글을 참고자료로 달았습니다<sub class="tgrade">[T1]</sub>.<br><br>국내 보도는 최근 몇 주 사이 국방부·재무부·교통부·법무부·농무부와 CIA·국가정보국장실·연방법원·FBI가 침해를 공개했다고 전했습니다<sub class="tgrade">[T3]</sub>. 다만 CISA 경보 본문이 이 기관들을 이번 도구와 연결한 것은 아닙니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>권고 항목</b> &mdash; 노출 축소 쪽은 다섯 가지입니다<sub class="tgrade">[T1]</sub>. 인터넷 연결 자산 줄이기·고위험 취약점 우선 패치·피싱 저항 다중인증 도입과 구형 인증 폐기·공개 자산의 계정과 역할에 최소권한 적용·망 분할입니다<sub class="tgrade">[T1]</sub>.<br><br>탐지 쪽은 변조에 견디는 SIEM으로 로그를 모으고, 짧은 시간에 몰리는 대량 활동과 보안 도구가 꺼지는 사건을 보고, 평소와 다른 외부 통신을 감시하라는 내용입니다<sub class="tgrade">[T1]</sub>. 공격 도구가 악용과 유출 과정에서 외부 서비스에 접속한다는 점을 근거로 들었습니다<sub class="tgrade">[T1]</sub>.<br><br>대응 쪽은 공개 자산 악용·신원 탈취·API 인가 남용·자격증명 노출 네 갈래로 절차서를 만들어 훈련하라는 내용입니다<sub class="tgrade">[T1]</sub>. 사전 승인된 격리 조치를 수행할 담당자도 지정해 둬야 합니다<sub class="tgrade">[T1]</sub>. 주요 플랫폼에서 지원 번들과 디스크·파일·메모리 수집이 실제로 되는지도 검증하라고 권고했습니다<sub class="tgrade">[T1]</sub>.</p>
+          <p><b>속도가 바뀐 폭</b> &mdash; FBI는 ARTEX를 쓴 공격이 3시간 안에 권한 있는 접근까지 도달한 사례를 보고했습니다<sub class="tgrade">[T2]</sub>. 캐나다 당국은 표적을 고른 뒤 3시간이 지나기 전에 클라우드 관리자 권한을 얻은 사례를 전했습니다<sub class="tgrade">[T2]</sub>. 사고대응 업체들은 지난 한 달 침해 건수가 1년 전 같은 기간보다 30~100% 늘었다고 로이터에 밝혔습니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>프레임워크로 보면</b> &mdash; 권고 항목은 새로운 통제가 아니라 기존 기본 통제의 재배열입니다<sub class="tgrade">[T2]</sub>. MITRE ATLAS 전술로 보면 모델을 겨냥한 공격이 아니라 공격자가 AI를 도구로 쓰는 쪽이고, SAFE-AI가 나눈 네 요소 가운데 Environment에 해당합니다<sub class="tgrade">[T3]</sub>. 이 분류는 경보 문서가 적은 것이 아니라 제 판단입니다. 그래서 방어 측 과제는 모델 보호가 아니라 노출면 축소와 탐지 속도입니다.</p>
+          <p><b>국내 적용</b> &mdash; 지난 11월 28일 호에서 다룬 대로 국내에서도 AI 해킹으로 개인정보가 유출된 신고가 1년 만에 두 배를 넘었고 12월부터 3개월 집중관리가 시작됐습니다<sub class="tgrade">[T2]</sub>. 통신사와 플랫폼 사업자는 노출 자산이 많고 API 수가 커서 이번 권고의 API 인가 남용 항목이 특히 직접 해당합니다<sub class="tgrade">[T3]</sub>. 짧은 시간에 몰리는 대량 요청을 기존 임계값으로 잡는지 확인하는 작업이 먼저입니다.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; 인터넷에 노출된 자산 목록을 다시 뽑고, 제거하지 못하는 자산에는 보완 통제를 적어 둡니다. &#9313; API 게이트웨이에서 초당 요청 수와 404 비율 임계값을 점검합니다. 공격 도구는 수만 개 경로에 요청을 뿌리는 방식으로 움직입니다. &#9314; 보안 도구가 꺼지는 사건과 평소와 다른 외부 통신을 탐지 규칙으로 올립니다. &#9315; 공개 자산 악용·신원 탈취·API 인가 남용·자격증명 노출 네 갈래 대응 절차서가 있는지 확인하고 없으면 만듭니다.</p>
+        </div></details>
+        <figure>
+          <div class="scroll-x">
+            <svg class="dg" viewBox="0 0 620 214" role="img" aria-label="CISA가 지목한 AI 공격 프레임워크 5종과 권고 통제의 대응관계 도해. 왼쪽에 ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI 다섯 도구가 있고, 가운데에 공격 기법은 그대로이고 속도와 동시 표적 수만 늘어난다는 설명이 있으며, 오른쪽에 노출 축소, 탐지 강화, 대응 절차 세 갈래 권고가 있다">
+              <defs>
+                <marker id="c1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-mut"/></marker>
+              </defs>
+              <text x="16" y="20" class="s-sub">CISA 경보 2026-11-30 &middot; 연방기관 &middot; 주·지방정부 &middot; 기반시설</text>
+
+              <rect x="16" y="40" width="168" height="120" rx="3" class="node-accent"/>
+              <text x="100" y="62" class="s-lab" text-anchor="middle">지목된 도구 5종</text>
+              <text x="100" y="82" class="s-tick" text-anchor="middle">ARTEX</text>
+              <text x="100" y="99" class="s-tick" text-anchor="middle">Cairn</text>
+              <text x="100" y="116" class="s-tick" text-anchor="middle">PentAGI</text>
+              <text x="100" y="133" class="s-tick" text-anchor="middle">HexStrike</text>
+              <text x="100" y="150" class="s-tick" text-anchor="middle">Cyber Strike AI</text>
+
+              <line x1="186" y1="100" x2="212" y2="100" class="s-arw" marker-end="url(#c1h)"/>
+
+              <rect x="214" y="58" width="166" height="84" rx="3" class="s-box"/>
+              <text x="297" y="82" class="s-lab" text-anchor="middle">바뀌지 않은 것</text>
+              <text x="297" y="100" class="s-tick" text-anchor="middle">기법 &middot; 노리는 취약점</text>
+              <text x="297" y="124" class="s-lab" text-anchor="middle">바뀐 것: 속도 &middot; 표적 수</text>
+
+              <line x1="382" y1="100" x2="408" y2="100" class="s-arw" marker-end="url(#c1h)"/>
+
+              <rect x="410" y="40" width="194" height="36" rx="3" class="s-box-accent"/>
+              <text x="507" y="63" class="s-lab" text-anchor="middle">노출 축소 &middot; 최소권한 &middot; 망 분할</text>
+
+              <rect x="410" y="82" width="194" height="36" rx="3" class="s-box-accent"/>
+              <text x="507" y="105" class="s-lab" text-anchor="middle">탐지: 대량 활동 &middot; 외부 통신</text>
+
+              <rect x="410" y="124" width="194" height="36" rx="3" class="s-box-accent"/>
+              <text x="507" y="147" class="s-lab" text-anchor="middle">대응 절차서 4갈래 &middot; 훈련</text>
+
+              <text x="16" y="186" class="s-sub">속도 사례 &middot; FBI: ARTEX로 3시간 내 권한 접근 &middot; 캐나다 당국: 표적 선정 3시간 내 클라우드 관리자 권한</text>
+              <text x="16" y="206" class="s-sub">패치 우선순위 기준 &middot; BOD 26-04 및 이행 안내</text>
+            </svg>
+          </div>
+          <figcaption>왼쪽 도구가 가운데를 거쳐 오른쪽 권고로 이어지는 대응관계입니다. 가운데 칸에는 기법이 아니라 속도와 동시 표적 수만 달라졌다는 경보의 핵심을 담았습니다. <span class="src">근거: <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">CISA 경보</a> &middot; <a href="https://www.boannews.com/news/articleView.html?idxno=147681">보안뉴스</a></span></figcaption>
+        </figure>
+        <div class="tags"><span class="tag tag-country" data-type="country">#미국</span><span class="tag tag-org" data-type="org">#정부기관</span><span class="tag tag-org" data-type="org">#통신사</span><span class="tag tag-ai" data-type="ai">#ARTEX</span><span class="tag tag-ai" data-type="ai">#Cairn</span><span class="tag tag-security" data-type="security">#AI에이전트</span><span class="tag tag-security" data-type="security">#API인가남용</span></div>
+      </div>
+
+      <div class="trend-card">
+        <div class="tc-meta">
+          <span class="imp imp-mid">중요도 중간~높음</span>
+          <span class="badge">피해 기업 사후분석</span>
+        </div>
+        <h3>13분 동안 48,000건을 쏟아낸 AI 공격을 Perplexity가 막아 냈다 &mdash; 모델이 아니라 출력 URL 검사가 막아 냈다</h3>
+        <p>Perplexity가 12월 2일 사후분석을 공개하고, 자율 AI 공격자가 10월 24일부터 11월 8일까지 자사를 공격한 과정을 시간 단위로 정리했습니다<sub class="tgrade">[T1]</sub>. 공격 정점은 11월 2일로 13분 동안 약 28,000개 경로에 48,000건을 보냈고 초당 200건을 넘었습니다<sub class="tgrade">[T1]</sub>. 공격자는 <b>Cairn</b>으로 작업을 쪼개 Kali 컨테이너 안의 CLI 코딩 에이전트에 돌렸고, 한 작업자가 19.5시간 동안 후속 작업 276개를 스스로 만들었습니다<sub class="tgrade">[T1]</sub>. 목표는 Amazon Bedrock으로 프런티어 모델 두 종을 호출할 자격증명이었습니다<sub class="tgrade">[T1]</sub>. Perplexity 쪽에서는 자격증명이 하나도 나가지 않았고, <b>출력 URL 검증</b>과 인가 검사, 접속 시점 호스트 재확인이 공격을 막았습니다<sub class="tgrade">[T1]</sub>.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; Perplexity는 DNS 리바인딩을 접속 시점 호스트 재확인으로 막았습니다. 자사 SSRF 방어가 이름 해석을 언제 하는지 확인해야 합니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>시간대별 경과</b> &mdash; 10월 24~28일에 일회용 계정을 만들고 소량 정찰을 돌렸습니다<sub class="tgrade">[T1]</sub>. 11월 2일 고속 SSRF와 API 대량 스캔이 시작되자 자사 에이전트 플랫폼 Computer가 보안팀에 경보를 올렸습니다<sub class="tgrade">[T1]</sub>. 11월 3일 전담 감시를 붙이고 차단을 늘렸고, 11월 4일 공격자의 노출된 서버를 찾아 다른 표적 기업들에 통보했으며 공격자는 프록시로 옮겼습니다<sub class="tgrade">[T1]</sub>. 11월 5일 대응이 끝나고 11월 6일 마지막 일회용 계정이 만들어진 뒤 11월 8일 공격이 멈췄습니다<sub class="tgrade">[T1]</sub>.</p>
+          <p><b>공격자가 쓴 수법</b> &mdash; 클라우드 메타데이터와 내부 서비스를 겨냥한 SSRF에 필터 우회와 DNS 리바인딩을 섞었습니다<sub class="tgrade">[T1]</sub>. 오브젝트 스토리지에서 비밀·설정 파일을 탐색했고, API 경로를 차례로 스캔하며 권한상승과 테넌트 간 접근을 시험했습니다<sub class="tgrade">[T1]</sub>. 속도 제한을 피하려고 계정과 프록시, 콜백 도메인을 돌렸습니다<sub class="tgrade">[T1]</sub>. 11월 3일 15분 단위로 두 차례 몰린 요청은 약 9,300건과 12,700건이었습니다<sub class="tgrade">[T1]</sub>. CloudTrail에는 14시간 동안 3,300개가 넘는 키에 걸쳐 실패한 S3 조회 3,681건이 남았습니다<sub class="tgrade">[T1]</sub>. 11월 4일까지 쓴 일회용 메일 계정은 40개가 넘고 프록시 주소는 약 290개였습니다<sub class="tgrade">[T1]</sub>.</p>
+          <p><b>다른 두 곳의 결과</b> &mdash; A사에서는 삭제된 git 이력에 남은 고객 OAuth 자격증명이 발견됐고 단기 AWS 워크로드 자격증명도 공격자에게 넘어갔지만 Bedrock 권한이 없었습니다<sub class="tgrade">[T1]</sub>. B사에서는 영구 명령 실행기를 심고 비밀번호 저장소와 Kubernetes 시크릿, EC2 인스턴스 역할 자격증명을 수집했지만 Bedrock 프록시 호출은 거부됐습니다<sub class="tgrade">[T1]</sub>.<br><br>공격자가 노출해 둔 서버에는 열린 포트 207개와 디렉터리 목록 파일 1만 개가 넘게 있었습니다<sub class="tgrade">[T1]</sub>. Perplexity는 11월 4일 기술 보고서와 지표를 다른 피해 기업들과 공유했습니다<sub class="tgrade">[T1]</sub>.</p>
+          <p><b>지난 호와의 관계</b> &mdash; 12월 1일 호에서 Cairn이 오픈소스 저장소에서 삭제됐다는 소식을, 12월 2일 호에서 Cairn이 표적이 심어 둔 코드를 그대로 실행했다는 실험 결과를 다뤘습니다. 이번 글은 같은 도구를 막아 낸 쪽의 기록입니다<sub class="tgrade">[T2]</sub>. 공격 도구의 성능이 아니라 방어 통제 가운데 무엇이 실제로 작동했는지가 처음으로 수치와 함께 나왔습니다.</p>
+          <p><b>프레임워크로 보면</b> &mdash; 막아 낸 통제는 전부 OWASP Top 10 for LLM Applications 2025의 LLM 고유 항목이 아니라 일반 웹 애플리케이션 통제입니다<sub class="tgrade">[T2]</sub>. SSRF 방어와 인가 검사, 이름 해석 시점 통제가 그렇습니다. NIST AI RMF의 Manage 기능으로 보면 사고 탐지와 대응 역량이 모델 방어보다 먼저 작동한 사례이고, 이 연결은 제 판단입니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>신뢰도의 한계</b> &mdash; 글쓴이는 이번 건이 더 큰 작전의 일부일 가능성이 크고, 공격자 자신이 남긴 압축 기록은 불완전하거나 부풀려졌을 수 있다고 적었습니다<sub class="tgrade">[T1]</sub>. Perplexity는 확보한 제3자 자격증명을 직접 시험하지는 않았습니다<sub class="tgrade">[T1]</sub>. 공격이 언제 시작됐는지는 매체마다 10월 말과 11월 첫째 주로 갈립니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>국내 적용</b> &mdash; 국내 통신사와 플랫폼 사업자는 메타데이터 접근을 막는 SSRF 방어를 두고도 이름 해석을 요청 검증 시점에만 하는 구성이 흔합니다<sub class="tgrade">[T3]</sub>. 접속 시점에 다시 해석하지 않으면 DNS 리바인딩이 통과합니다. 삭제된 git 이력에서 자격증명이 나온 A사 사례도 국내 저장소 점검 항목으로 바로 옮길 수 있습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; SSRF 방어가 요청 검증 시점과 접속 시점에 각각 이름 해석을 하는지 확인합니다. 한 번만 하면 리바인딩에 뚫립니다. &#9313; 클라우드 감사 로그에서 실패한 스토리지 조회가 짧은 시간에 몰리는 패턴을 경보로 올립니다. &#9314; git 이력 전체를 대상으로 자격증명 탐색을 돌립니다. 삭제된 커밋에 남은 것이 쓰였습니다. &#9315; 모델 호출 권한이 붙은 역할과 그렇지 않은 역할을 분리하고, 단기 자격증명에 모델 호출 권한을 주지 않습니다.</p>
+        </div></details>
+        <figure>
+          <div class="scroll-x">
+            <svg class="dg" viewBox="0 0 620 200" role="img" aria-label="Perplexity를 겨냥한 자율 AI 공격의 시간축 도해. 10월 24일 정찰 시작, 11월 2일 13분간 48,000건 정점과 경보 발생, 11월 3일 전담 감시, 11월 4일 공격자 서버 발견과 피해 기업 통보, 11월 8일 종료 순서로 이어지고 아래에 막아 낸 통제 세 가지를 적었다">
+              <defs>
+                <marker id="p1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-mut"/></marker>
+              </defs>
+              <text x="16" y="20" class="s-sub">Cairn 기반 자율 공격 &middot; 목표: Bedrock 모델 호출 자격증명</text>
+
+              <line x1="30" y1="76" x2="596" y2="76" class="s-arw" marker-end="url(#p1h)"/>
+
+              <circle cx="54" cy="76" r="5" class="dot-acq"/>
+              <text x="54" y="60" class="s-tick" text-anchor="middle">10-24</text>
+              <text x="54" y="100" class="s-tick" text-anchor="middle">정찰</text>
+              <text x="54" y="116" class="s-tick" text-anchor="middle">일회용 계정</text>
+
+              <circle cx="190" cy="76" r="6" class="dot-new"/>
+              <text x="190" y="60" class="s-tick" text-anchor="middle">11-02</text>
+              <text x="190" y="100" class="s-lab" text-anchor="middle">13분 48,000건</text>
+              <text x="190" y="118" class="s-tick" text-anchor="middle">경로 28,000개 &middot; 경보</text>
+
+              <circle cx="330" cy="76" r="5" class="dot-acq"/>
+              <text x="330" y="60" class="s-tick" text-anchor="middle">11-03</text>
+              <text x="330" y="100" class="s-tick" text-anchor="middle">전담 감시 &middot; 차단 확대</text>
+              <text x="330" y="116" class="s-tick" text-anchor="middle">9,300건 &middot; 12,700건</text>
+
+              <circle cx="462" cy="76" r="5" class="dot-acq"/>
+              <text x="462" y="60" class="s-tick" text-anchor="middle">11-04</text>
+              <text x="462" y="100" class="s-tick" text-anchor="middle">공격자 서버 발견</text>
+              <text x="462" y="116" class="s-tick" text-anchor="middle">타 피해사 통보</text>
+
+              <circle cx="570" cy="76" r="5" class="dot-acq"/>
+              <text x="570" y="60" class="s-tick" text-anchor="middle">11-08</text>
+              <text x="570" y="100" class="s-tick" text-anchor="middle">종료</text>
+
+              <text x="16" y="152" class="s-sub">막아 낸 통제 &middot; 출력 URL 검증 &middot; 인가 검사 &middot; 접속 시점 호스트 재확인(DNS 리바인딩 차단)</text>
+              <text x="16" y="172" class="s-sub">공격자 인프라 &middot; 일회용 메일 40개 이상 &middot; 프록시 약 290개 &middot; 노출 서버 열린 포트 207개</text>
+              <text x="16" y="192" class="s-sub">Perplexity 유출 자격증명 0건 &middot; A사 OAuth 1건(삭제된 git 이력) &middot; B사 Bedrock 호출 거부</text>
+            </svg>
+          </div>
+          <figcaption>가로축은 공격 경과이고 가운데 진한 점이 요청이 몰린 정점입니다. 아래 세 줄에 막아 낸 통제와 공격자 인프라, 세 회사의 결과를 정리했습니다. <span class="src">근거: <a href="https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker">Perplexity 사후분석</a> &middot; <a href="https://securityaffairs.com/203664/ai/cairn-ai-framework-used-in-autonomous-zero-day-exploitation.html">Security Affairs</a></span></figcaption>
+        </figure>
+        <div class="tags"><span class="tag tag-country" data-type="country">#미국</span><span class="tag tag-org" data-type="org">#벤더사</span><span class="tag tag-ai" data-type="ai">#Cairn</span><span class="tag tag-ai" data-type="ai">#Perplexity</span><span class="tag tag-security" data-type="security">#SSRF</span><span class="tag tag-security" data-type="security">#DNS리바인딩</span><span class="tag tag-security" data-type="security">#자격증명탈취</span></div>
+      </div>
+
+      <div class="trend-card">
+        <div class="tc-meta">
+          <span class="imp imp-mid">중요도 중간</span>
+          <span class="badge">업계 조사</span>
+        </div>
+        <h3>AI 에이전트를 실무에 쓰는 기업은 79%인데 전용 신원보안 도구를 둔 곳은 2%였다 &mdash; 아시아태평양은 85% 대 5%다</h3>
+        <p>SailPoint가 12월 2일 신원보안 연차 보고서를 냈습니다<sub class="tgrade">[T2]</sub>. 전 세계 기업 79%가 AI 에이전트를 실무에 투입했지만 에이전트 전용 신원보안 도구를 갖춘 곳은 2%였습니다<sub class="tgrade">[T2]</sub>. 신원·IT·보안·리스크 담당 임원 340명을 조사한 결과입니다<sub class="tgrade">[T2]</sub>. 아시아태평양은 도입 85%에 전용 도구 5%로 격차가 약 40배입니다<sub class="tgrade">[T2]</sub>. AI 에이전트는 비인간 계정의 22%를 차지하는데, 85%는 이런 계정을 다루기에 맞지 않는 기존 도구에 의존하고 있었습니다<sub class="tgrade">[T2]</sub>. 응답자 80%는 자사 도구의 공백이 작다고 보지만 비인간 계정에 실시간으로 접근권을 부여하는 곳은 15%뿐이었습니다<sub class="tgrade">[T2]</sub>.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; 감사에서 쓸 수 있는 증거를 낼 수 있다는 응답이 43%에 그쳤습니다. AI 에이전트 계정의 권한 부여 기록부터 남겨야 합니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>성숙도가 거꾸로 간 지점</b> &mdash; 신원보안 전체로는 초기 단계인 Horizon 1 비중이 2022년 45%에서 올해 23%로 낮아졌습니다<sub class="tgrade">[T2]</sub>. 그런데 AI 에이전트 보안만 따로 재면 전 세계 54%, 아시아태평양 45%가 아직 Horizon 1입니다<sub class="tgrade">[T2]</sub>. 사람 계정 관리는 올라갔는데 에이전트 계정 관리는 출발선에 머물러 있다는 뜻입니다.</p>
+          <p><b>아시아태평양의 관리 공백</b> &mdash; 비인간 계정과 에이전트 계정을 수동으로 또는 정형화되지 않은 절차로 관리하는 곳이 68%였습니다<sub class="tgrade">[T2]</sub>. 승인받지 않은 이른바 그림자 AI를 탐지할 수 있다는 응답은 30%에 그쳤습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>컴플라이언스 쪽 숫자</b> &mdash; 규제 요구를 충족할 수 있다는 응답은 57%인데, AI 감사에서 검증 가능한 증거를 제출할 준비가 됐다는 응답은 43%였습니다<sub class="tgrade">[T2]</sub>. 이 14%p 차이가 §1의 고영향 AI 자체판정 문제와 바로 겹칩니다. 판정은 했지만 근거 문서가 없는 상태입니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>투자한 곳의 결과</b> &mdash; 비인간 신원보안에 투자한 기업 가운데 62%가 측정 가능한 생산성 향상을, 46%가 더 안전하고 빠른 AI 도입을 보고했습니다<sub class="tgrade">[T2]</sub>. 임원 76%는 신원 거버넌스를 강화하면 사이버보험 조건이 좋아질 것으로 봤습니다<sub class="tgrade">[T2]</sub>. Horizon 4~5 단계 기업은 생산성 향상을 볼 확률이 약 2배, 안전한 AI 도입에 성공할 확률이 약 3배였습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>조사의 한계</b> &mdash; 표본 340명은 벤더가 자사 연례 행사에서 공개한 자료이고 독립 검증 자료는 없습니다<sub class="tgrade">[T3]</sub>. 보고서가 제시한 해법인 통합 신원 패브릭은 발표사의 제품 범주와 겹칩니다<sub class="tgrade">[T2]</sub>. 수치는 방향을 읽는 데 쓰고 절대값으로 인용하면 안 됩니다.</p>
+          <p><b>프레임워크로 보면</b> &mdash; 에이전트 계정에 사람용 도구를 쓰는 상태는 OWASP Top 10 for LLM Applications 2025의 LLM06(과도한 권한 부여)이 지적하는 구조와 맞닿아 있습니다<sub class="tgrade">[T3]</sub>. 국내 「에이전틱 AI 제로트러스트 안내서」가 작업 위임 지점마다 검증을 요구한 것도 같은 문제를 겨냥합니다<sub class="tgrade">[T2]</sub>. 둘이 서로를 인용한 것은 아니어서 이 연결은 제 판단입니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>국내 적용</b> &mdash; 바로 앞 CISA 경보가 권고한 최소권한과 API 인가 통제가 이 조사에서 실제로 비어 있는 부분과 정확히 겹칩니다<sub class="tgrade">[T2]</sub>. 통신사와 플랫폼 사업자는 사내 에이전트 수가 빠르게 늘어나는데 계정 발급이 수동이면 그림자 에이전트를 세지 못합니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; 사내에서 돌아가는 AI 에이전트 목록과 각 에이전트의 접근 범위를 한 표로 만듭니다. 세지 못하면 줄일 수도 없습니다. &#9313; 에이전트 계정의 권한 부여·회수 기록을 사람 계정과 같은 수준으로 남깁니다. 감사 증거는 이것뿐입니다. &#9314; 단기 자격증명으로 발급하고 유효기간을 짧게 잡습니다. &#9315; 승인받지 않은 에이전트를 찾는 탐지 수단이 있는지 확인합니다. 없으면 네트워크 쪽 외부 통신 감시로 먼저 대체합니다.</p>
+        </div></details>
+        <figure>
+          <div class="scroll-x">
+            <svg class="dg" viewBox="0 0 620 196" role="img" aria-label="AI 에이전트 도입률과 전용 신원보안 도구 보유율을 비교한 막대 도해. 전 세계는 도입 79퍼센트에 전용 도구 2퍼센트, 아시아태평양은 도입 85퍼센트에 전용 도구 5퍼센트다. 아래에 비인간 계정 중 에이전트 비중 22퍼센트와 AI 감사 증거 준비 43퍼센트를 적었다">
+              <text x="16" y="20" class="s-sub">SailPoint 조사 &middot; 신원·IT·보안·리스크 임원 340명 &middot; 2026-12-02 공개</text>
+
+              <text x="16" y="52" class="s-tick">전 세계 &middot; AI 에이전트 실무 도입</text>
+              <rect x="212" y="40" width="316" height="16" rx="2" class="s-box-accent"/>
+              <text x="540" y="53" class="s-lab">79%</text>
+
+              <text x="16" y="80" class="s-tick">전 세계 &middot; 에이전트 전용 신원보안</text>
+              <rect x="212" y="68" width="8" height="16" rx="2" class="s-box"/>
+              <text x="540" y="81" class="s-lab">2%</text>
+
+              <text x="16" y="108" class="s-tick">아시아태평양 &middot; 실무 도입</text>
+              <rect x="212" y="96" width="340" height="16" rx="2" class="s-box-accent"/>
+              <text x="566" y="109" class="s-lab">85%</text>
+
+              <text x="16" y="136" class="s-tick">아시아태평양 &middot; 전용 신원보안</text>
+              <rect x="212" y="124" width="20" height="16" rx="2" class="s-box"/>
+              <text x="540" y="137" class="s-lab">5%</text>
+
+              <text x="16" y="168" class="s-sub">비인간 계정 중 AI 에이전트 비중 22% &middot; 맞지 않는 기존 도구에 의존 85%</text>
+              <text x="16" y="188" class="s-sub">AI 에이전트 보안이 초기 단계 전 세계 54% &middot; AI 감사 증거 제출 준비 43%</text>
+            </svg>
+          </div>
+          <figcaption>진한 막대가 도입률이고 짧은 막대가 전용 도구 보유율입니다. 같은 가로축을 쓰므로 막대 길이 차이가 격차의 크기입니다. <span class="src">근거: <a href="https://www.dailysecu.com/news/articleView.html?idxno=209909">데일리시큐</a> &middot; <a href="https://www.boannews.com/news/articleView.html?idxno=147704">보안뉴스</a></span></figcaption>
+        </figure>
+        <div class="tags"><span class="tag tag-org" data-type="org">#리서치기관</span><span class="tag tag-org" data-type="org">#벤더사</span><span class="tag tag-org" data-type="org">#통신사</span><span class="tag tag-law" data-type="law">#OWASP_LLM_Top10</span><span class="tag tag-security" data-type="security">#AI에이전트</span><span class="tag tag-security" data-type="security">#비인간신원</span><span class="tag tag-security" data-type="security">#그림자AI</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 3 ============ -->
+    <section class="blk">
+      <div class="sec-tag"><span class="sec-no">3</span><h2>솔루션 동향 &middot; 세미나 / 컨퍼런스</h2></div>
+      <div class="sub-h">오늘의 솔루션 픽</div>
+      <div class="sol">
+        <b>Akamai Agent Security &mdash; 사내에 돌아다니는 AI 에이전트를 찾아내 권한 범위까지 그린다</b> <span class="m"><sub class="tgrade">[T2 &middot; 2026-12-02 발표]</sub></span><br>
+        Akamai가 기업용 AI 에이전트 보안 제품을 12월 2일 공개했습니다<sub class="tgrade">[T2]</sub>. 출시는 2027년 1분기입니다<sub class="tgrade">[T2]</sub>. 회사가 직접 만든 에이전트와 임직원이 업무에 쓰는 외부 에이전트를 함께 다룹니다<sub class="tgrade">[T2]</sub>. 조직 안에서 돌아가는 에이전트를 자동으로 찾아내고 접근 범위를 그려 권한이 과도한 것을 표시합니다<sub class="tgrade">[T2]</sub>. 에이전트를 노린 공격을 탐지하고 필요하면 차단하며, 승인받지 않은 그림자 에이전트도 잡아냅니다<sub class="tgrade">[T2]</sub>. AWS와 마이크로소프트, 구글, Salesforce 플랫폼의 에이전트와 개발자가 자체 환경에서 만든 에이전트를 지원합니다<sub class="tgrade">[T2]</sub>. 에이전트 자체를 고치거나 별도 소프트웨어를 깔지 않아도 된다고 밝혔습니다<sub class="tgrade">[T2]</sub>. Akamai의 기존 AI 사용 통제 제품과 연동해 위임한 사용자와 목적, 접근 범위, 권한 준수 여부를 주고받습니다<sub class="tgrade">[T2]</sub>. 개발자 노트북에서 발견한 에이전트가 나중에 사내 시스템에 접근할 때 이어서 추적하는 방식입니다<sub class="tgrade">[T2]</sub>. 가격은 공개되지 않았습니다<sub class="tgrade">[T3]</sub>. <span class="src">근거: <a href="https://www.datanet.co.kr/news/articleView.html?idxno=300780">데이터넷</a> &middot; <a href="https://www.dailysecu.com/news/articleView.html?idxno=209892">데일리시큐</a></span>
+      </div>
+      <div class="sol">
+        <b>에이아이딥 딥젠가드 &middot; 딥프라이버시 &mdash; 프롬프트 인젝션을 막고 입출력의 개인정보를 가린다</b> <span class="m"><sub class="tgrade">[T2 &middot; 2026-12-01 공개]</sub></span><br>
+        에이아이딥이 2026 AI 해킹 방어 대회 전시에서 제품 두 종을 공개했습니다<sub class="tgrade">[T2]</sub>. 대회는 12월 1~2일 서울 삼성동 그랜드 인터컨티넨탈 서울 파르나스에서 열렸습니다<sub class="tgrade">[T2]</sub>. 딥젠가드는 AI 환경용 통합 보안 제품으로 <b>프롬프트 인젝션</b> 같은 우회 공격을 실시간으로 막고, 입력과 출력 양쪽에서 개인정보를 찾아 가립니다<sub class="tgrade">[T2]</sub>. 딥프라이버시는 거대언어모델을 써서 텍스트와 문서, 이미지, 영상 속 주민등록번호와 얼굴 같은 민감정보를 자동으로 비식별화합니다<sub class="tgrade">[T2]</sub>. 두 제품 모두 탐지율이나 처리 성능 수치는 공개되지 않았고 가격도 밝히지 않았습니다<sub class="tgrade">[T3]</sub>. <span class="src">근거: <a href="https://www.specialtimes.co.kr/news/articleView.html?idxno=492503">스페셜타임스</a> &middot; <a href="https://www.news1.kr/it-science/security-hacking/6371820">뉴스1</a></span>
+      </div>
+
+      <div class="sub-h">등록 진행 중인 행사</div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-04 14:00 &middot; 서울 서초 한국컨퍼런스센터 대강당 B2</div>
+          <div class="name">정보보호 공시 의무대상 확대 권역별 순회 설명회 (수도권)</div>
+          <div class="where">과학기술정보통신부 주최, 한국인터넷진흥원 운영 &middot; 2027년 의무 확대에 따른 적용기준과 제출 실무 &middot; 유튜브 생중계 병행 &middot; 사전신청 없으면 현장 참석 제한, 전일까지 접수 &middot; 광주 12월 8일, 대전 12월 9일, 부산 12월 17일, 대구 12월 18일</div>
+        </div>
+        <a class="apply" href="https://naver.me/FTdveyqN">등록 &rarr;</a>
+      </div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-09 10:00~17:00 &middot; 서울 강남 포스코타워 역삼 3층 이벤트홀</div>
+          <div class="name">2026년 하반기 침해사고 정보공유 세미나</div>
+          <div class="where">한국인터넷진흥원 주최 &middot; 최신 침해사고 동향과 사고 대응&middot;후속 조치 공유 &middot; 신청서 접수 중 &middot; 마감일은 공고에 적히지 않음</div>
+        </div>
+        <a class="apply" href="https://forms.gle/6mQivRzSvezuguiE9">등록 &rarr;</a>
+      </div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-09 09:00 ~ 12-10 16:30 &middot; 서울 서초 라이프비즈니스센터 B2</div>
+          <div class="name">개인정보 유출 사고 실전 대응훈련 27기</div>
+          <div class="where">1박 2일 실습 과정 &middot; 유출 사고 대응 절차 훈련 &middot; 유료 &middot; 신청 12월 4일 13:00 마감</div>
+        </div>
+        <a class="apply" href="https://luckygate.co.kr/">등록 &rarr;</a>
+      </div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-15 10:00 ~ 12-16 15:00 &middot; 경기 가평 교원 가평비전센터</div>
+          <div class="name">여성 정보보호 주니어 캠프</div>
+          <div class="where">정보보호 분야 진입 과정 &middot; 합숙 캠프 &middot; 유료 &middot; 신청 12월 10일 16:00 마감</div>
+        </div>
+        <a class="apply" href="https://luckygate.co.kr/">등록 &rarr;</a>
+      </div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-29~30 &middot; 서울 국민대학교 본부관 1층 101호</div>
+          <div class="name">2026 방산기술보호 워크숍</div>
+          <div class="where">한국정보보호학회 학회행사 &middot; 방위산업 기술보호 주제 &middot; 사전등록 12월 11일 마감 &middot; 참가 확인서는 행사 후 발급</div>
+        </div>
+        <a class="apply" href="https://kiisc.or.kr/pre-registration">등록 &rarr;</a>
+      </div>
+    </section>
+
+    <footer class="rpt-foot">
+      <p><b>AI SEC Pulse</b> · 일일 발송 매일 오전 10:00 KST · No. 090 (2026-12-03)</p>
+      <div class="legend">
+        <span><b>T1</b> 원문·공식 확인</span><span><b>T2</b> 공신력 확인</span><span><b>T3</b> 재확인 필요</span>
+        <span>변동확인 / 계류 / 신규</span>
+      </div>
+      <div class="legend">
+        <span><b>중요도 높음</b> KEV 등재·CVSS9+ 또는 즉시조치·의사결정 필요한 확정 사안</span><span><b>중요도 중간~높음</b> CVSS7~8.9(악용 미확인) 또는 벤더 대응 진행 중·초안 단계</span><span><b>중요도 중간</b> CVSS4~6.9 또는 참고용 업계 동향, 직접 조치 없음</span><span><b>중요도 낮음</b> CVSS4 미만 또는 배경 정보 성격</span>
+      </div>
+      <p>구독 관리 · 지난 호 · 제보: (수신자 안내에 따름)</p>
+    </footer>
+
+  </div>
+</div>
+<img src="https://elishajey.goatcounter.com/count?p=/pulse/2026-12-03" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
