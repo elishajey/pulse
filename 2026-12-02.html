@@ -1,0 +1,554 @@
+<title>AI SEC Pulse</title>
+<meta name="description" content="법·컴플라이언스 모니터링, AI 보안·서비스 동향 3선(도해), 솔루션·컨퍼런스 안내를 담은 일일 브리핑 — 2026-09-04 호">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --bg: #e9edf1;
+    --paper: #ffffff;
+    --paper-2: #f5f7f9;
+    --ink: #17202c;
+    --ink-soft: #3c4858;
+    --muted: #62707f;
+    --line: #d7dee5;
+    --line-strong: #b6c0cb;
+    --accent: #0d7c86;
+    --accent-soft: #d2eaeb;
+    --acq: #ad5019;
+    --new: #2d7a4d;
+    --flag: #916b00;
+    --hi: #b4381f;        /* importance high */
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1016;
+      --paper: #151c25;
+      --paper-2: #1a222d;
+      --ink: #e6ebf1;
+      --ink-soft: #b7c1cd;
+      --muted: #8a96a5;
+      --line: #29323d;
+      --line-strong: #3a4551;
+      --accent: #3cb8c3;
+      --accent-soft: #102f35;
+      --acq: #d9853f;
+      --new: #5bad7c;
+      --flag: #d5aa3d;
+      --hi: #e07a5f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1016; --paper: #151c25; --paper-2: #1a222d;
+    --ink: #e6ebf1; --ink-soft: #b7c1cd; --muted: #8a96a5;
+    --line: #29323d; --line-strong: #3a4551;
+    --accent: #3cb8c3; --accent-soft: #102f35;
+    --acq: #d9853f; --new: #5bad7c; --flag: #d5aa3d; --hi: #e07a5f;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.62; -webkit-font-smoothing: antialiased;
+  }
+  .mail { max-width: 680px; margin: 0 auto; padding: 28px 16px 80px; }
+  .envelope {
+    background: var(--paper-2); border: 1px solid var(--line);
+    border-radius: 4px; padding: 10px 14px; margin-bottom: 14px;
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted);
+  }
+  .envelope b { color: var(--ink-soft); font-weight: 600; }
+
+  .sheet {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(20,28,40,.05), 0 14px 40px -20px rgba(20,28,40,.22);
+  }
+
+  header.rpt {
+    padding: 30px 28px 22px; border-bottom: 3px solid var(--ink);
+  }
+  header.rpt .brandline {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+  }
+  header.rpt h1 {
+    font-family: "Archivo", sans-serif; font-weight: 700;
+    font-size: 2rem; letter-spacing: -.02em; margin: 8px 0 6px;
+  }
+  header.rpt .date {
+    font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft);
+  }
+  header.rpt .cadence {
+    margin-top: 12px; font-size: 12.5px; color: var(--muted);
+  }
+  header.rpt .byline {
+    text-align: right; margin: 10px 0 0; font-family: "IBM Plex Mono", monospace;
+    font-size: 11px; color: var(--muted);
+  }
+
+  section.blk { padding: 26px 28px; border-top: 1px solid var(--line); }
+  section.blk:first-of-type { border-top: 0; }
+  .sec-tag {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px;
+  }
+  .sec-no {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 12px;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: 1px 6px;
+  }
+  .sec-tag h2 {
+    font-family: "Archivo", sans-serif; font-weight: 700; font-size: 1.2rem;
+    letter-spacing: -.01em; margin: 0;
+  }
+  .sec-lede { margin: 0 0 18px; font-size: .9rem; color: var(--muted); }
+  .board-link { margin: 0 0 16px; margin-left: 31.2px; font-size: .85rem; }
+  .board-link a {
+    color: var(--accent); font-weight: 600; text-decoration: none;
+    background: var(--accent-soft); padding: 3px 10px; border-radius: 4px; display: inline-block;
+  }
+  .board-link a::after { content: " ↗"; font-weight: 400; }
+  /* §1 카드가 0건인 날 — "오늘의 뉴스 없음"(2026-10-12 사용자 요청). */
+  .no-news { margin: 0 0 4px; margin-left: 31.2px; font-size: .9rem; color: var(--muted); }
+
+  /* ---- section 1 : compliance items ---- */
+  .item { padding: 14px 0; border-top: 1px dashed var(--line); }
+  .item:first-child { border-top: 0; padding-top: 0; }
+  .item .row1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .badge {
+    font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .05em;
+    padding: 1px 6px; border-radius: 2px; border: 1px solid currentColor; white-space: nowrap;
+  }
+  .b-new { color: var(--new); }
+  .b-upd { color: var(--accent); }
+  .b-hold { color: var(--muted); }
+  .b-t1 { color: var(--accent); }
+  .b-t2 { color: var(--ink-soft); }
+  .b-t3 { color: var(--flag); }
+  .jur {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted);
+  }
+  .item h3 {
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 1.05rem;
+    margin: 6px 0 4px;
+  }
+  .item p { margin: 0; font-size: .82rem; color: var(--ink-soft); }
+  .item .src {
+    margin-top: 5px; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--muted);
+  }
+  .item .src a { color: var(--accent); word-break: break-all; }
+
+  /* ---- 자세히 보기 드롭다운 (§1·§2 공용) ---- */
+  .more { margin-top: 8px; }
+  .more > summary {
+    cursor: pointer; font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    font-weight: 600; color: var(--accent); list-style: revert;
+  }
+  .more > summary::marker { color: var(--accent); }
+  .more-body {
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+    font-size: .82rem; color: var(--ink-soft);
+  }
+  .more-body p { margin: 0 0 8px; }
+  .more-body p:last-child { margin-bottom: 0; }
+
+  .quiet-note {
+    margin-top: 16px; padding: 10px 12px; background: var(--paper-2);
+    border-left: 3px solid var(--line-strong); font-size: .84rem; color: var(--muted);
+  }
+
+  /* ---- section 2 : trend cards with figures ---- */
+  .trend-card { padding: 20px 0; border-top: 1px solid var(--line); }
+  .trend-card:first-of-type { border-top: 0; padding-top: 4px; }
+  .tc-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .imp {
+    font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .04em;
+    padding: 1px 6px; border-radius: 2px;
+  }
+  .imp-high { background: transparent; color: var(--hi); border: 2px solid var(--hi); font-weight: 700; }
+  .imp-mid { background: #0d7c86; color: #fff; }
+  .trend-card h3 {
+    font-family: "Archivo", sans-serif; font-weight: 600; font-size: 1.05rem;
+    letter-spacing: -.005em; margin: 0 0 6px;
+  }
+  .trend-card > p { margin: 0 0 14px; font-size: .89rem; color: var(--ink-soft); }
+  figure {
+    margin: 0; background: var(--paper-2); border: 1px solid var(--line);
+    border-radius: 3px; padding: 14px 12px 8px;
+  }
+  figure .scroll-x { overflow-x: auto; }
+  svg.dg { display: block; width: 100%; height: auto; color: var(--ink); min-width: 520px; }
+  figcaption {
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+    font-size: .8rem; color: var(--muted);
+  }
+  figcaption .src { font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+
+  .take { color: var(--accent); }
+
+  /* svg helpers */
+  .s-box { fill: var(--paper); stroke: var(--line-strong); stroke-width: 1.4; }
+  .s-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+  .s-lab { fill: var(--ink); font-family: "IBM Plex Sans", sans-serif; font-size: 12px; }
+  .s-sub { fill: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .02em; }
+  .s-arw { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+  .s-axis { stroke: var(--line-strong); stroke-width: 1.4; }
+  .s-tick { fill: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+  .dot-acq { fill: var(--acq); }
+  .dot-new { fill: var(--new); }
+  .t-acq { fill: var(--acq); color: var(--acq); }
+  .t-new { fill: var(--new); color: var(--new); }
+  .t-accent { fill: var(--accent); color: var(--accent); }
+  .node-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .head-mut { fill: var(--muted); }
+  .head-acc { fill: var(--accent); }
+  .link-acc { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+
+  /* ---- section 3 : solutions + events ---- */
+  .sub-h {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin: 18px 0 8px;
+  }
+  .sub-h:first-child { margin-top: 0; }
+  .sol { padding: 10px 0; border-top: 1px dashed var(--line); font-size: .88rem; }
+  .sol:first-of-type { border-top: 0; }
+  .sol b { font-weight: 600; }
+  .sol .m { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10.5px; }
+
+  .evt {
+    display: grid; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center;
+    padding: 12px 0; border-top: 1px dashed var(--line);
+  }
+  .evt:first-of-type { border-top: 0; }
+  .evt .when {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--accent);
+  }
+  .evt .name { font-weight: 600; font-size: .92rem; margin: 2px 0 2px; }
+  .evt .where { font-size: .82rem; color: var(--muted); }
+  .apply {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .04em;
+    text-decoration: none; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; white-space: nowrap;
+  }
+  .apply:hover { background: var(--accent-soft); }
+
+  footer.rpt-foot {
+    padding: 20px 28px 26px; border-top: 3px solid var(--ink);
+    font-size: .8rem; color: var(--muted);
+  }
+  footer.rpt-foot p { margin: 0 0 6px; }
+  footer.rpt-foot code { font-family: "IBM Plex Mono", monospace; font-size: .76rem; color: var(--ink-soft); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 10px 0; }
+  .legend span { font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+  .tgrade { color: var(--muted); font-size: 42%; }
+
+  /* ---- 해시태그(2026-09-17 사용자 요청) — 카드마다 근거 아래 국가·회사유형·법규명·AI사명/모델명·
+     보안용어를 인스타그램 스타일 해시태그로 노출. data-type 속성은 화면에 안 보이지만 나중에
+     이 데이터를 파싱해 체인으로 엮을 때 카테고리를 바로 구분하도록 남겨둔다. ---- */
+  .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 9px; }
+  .tag { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 600; }
+  .tag-country { color: var(--accent); }
+  .tag-org { color: var(--flag); }
+  .tag-law { color: var(--acq); }
+  .tag-ai { color: var(--new); }
+  .tag-security { color: var(--hi); }
+
+  a { color: var(--accent); }
+  @media (max-width: 560px) {
+    .evt { grid-template-columns: 1fr; }
+    header.rpt h1 { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="mail">
+
+  <div class="envelope">
+    <div>제목 &nbsp; <b>AI SEC Pulse (2026-12-02)</b></div>
+    <div>발송 &nbsp; 매일 오전 10:00 (KST) &nbsp;·&nbsp; 수신자: AI 보안·컴플라이언스 담당</div>
+  </div>
+
+  <div class="sheet">
+
+    <header class="rpt">
+      <div class="brandline">Daily Briefing</div>
+      <h1>AI SEC Pulse</h1>
+      <div class="date">2026년 12월 2일 수요일 · No. 089</div>
+      <p class="byline">reported by elishaJEY</p>
+    </header>
+
+    <!-- ============ 1 ============ -->
+    <section class="blk">
+      <div class="sec-tag"><span class="sec-no">1</span><h2>법 &middot; 컴플라이언스 모니터링</h2></div>
+      <p class="board-link"><a href="https://elishajey.github.io/ai-compliance-board/">AI SEC Compliance Dashboard</a></p>
+
+      <div class="item">
+        <div class="row1">
+          <span class="badge b-new">신규</span>
+          <span class="jur">EU</span>
+        </div>
+        <h3>오늘부터 EU는 성적 딥페이크를 만드는 AI 시스템 자체를 금지한다 &mdash; 안전조치가 없으면 공급자도 금지 대상이다</h3>
+        <p>오늘부터 EU에서는 동의 없는 성적 이미지를 만드는 AI 시스템을 시장에 내놓는 일이 금지됩니다. 「인공지능법」 제5조 제1항에 (ba)호와 (bb)호가 새로 붙었고 적용일이 2026년 12월 2일입니다<sub class="tgrade">[T1]</sub>. 보안 담당자는 함께 신설된 제5조 제1a항을 먼저 봐야 합니다. 생성이 의도한 용도가 아니어도 공급자가 금지 대상이 될 수 있습니다<sub class="tgrade">[T2]</sub>. 설계와 학습, 기능 때문에 그런 산출물이 상당한 기술적 변경 없이 재현될 만큼 예견되는 경우입니다<sub class="tgrade">[T2]</sub>. 여기에 그 산출을 막을 합리적이고 적절한 기술적 <b>안전조치</b>까지 없으면 금지 조항이 적용됩니다<sub class="tgrade">[T2]</sub>. 안전조치가 우회 시도를 실제로 막아 내는지가 준수 판단의 기준입니다. 다만 조문에 우회라는 말은 없어서 이 해석은 추정입니다<sub class="tgrade">[T3]</sub>. 과징금 상한은 제99조 제3항에 따라 3,500만 유로 또는 전 세계 매출 7% 중 높은 금액입니다<sub class="tgrade">[T2]</sub>.<br><br>국내에서는 <b>딥페이크</b> 규율이 <b>정보통신망법</b>과 성폭력처벌법에 흩어져 있어 AI 서비스 자체를 겨냥한 조항이 없습니다<sub class="tgrade">[T2]</sub>. 이미지와 영상, 얼굴 교체, 음성 합성 기능을 EU에 내보내는 곳은 동의 관리 체계부터 세워 두라는 권고가 나와 있습니다<sub class="tgrade">[T2]</sub>.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; EU에 이미지나 음성 생성 기능을 내보내는 제품이 있으면, 안전조치가 실제로 막아 낸다는 기록을 오늘부터 남겨 둬야 합니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>금지된 두 가지</b> &mdash; (ba)호는 식별 가능한 사람의 신체 노출이나 성행위를 사실적으로 만들거나 조작하는 AI 시스템입니다<sub class="tgrade">[T2]</sub>. 동의는 자유롭게 주어지고 구체적이며 명확한 명시적 동의여야 합니다<sub class="tgrade">[T2]</sub>. 전문 제11항은 이 조항이 이른바 누드화 앱을 겨냥한다고 적었습니다<sub class="tgrade">[T2]</sub>.<br><br>(bb)호는 아동 성착취물을 만드는 시스템입니다. 지침 2011/93/EU 제2조 (c)호와 (e)호의 정의를 따르고, 회원국 법에 정당한 권원 항변이 있으면 예외가 됩니다<sub class="tgrade">[T2]</sub>. 전문 제13항은 형사절차를 위한 당국의 생성과 준수 점검용 <b>적대적 시험</b>을 예외로 남겼습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>면책의 경계</b> &mdash; 제5조 제1b항은 배경을 바꾸거나 명암을 조절하는 편집을 조작으로 보지 않습니다<sub class="tgrade">[T2]</sub>. 노출 부위를 늘리지 않고 성행위의 성격도 바꾸지 않는 편집이 기준입니다<sub class="tgrade">[T2]</sub>. 그래서 일반 이미지나 영상 도구가 자동으로 금지 대상이 되지는 않습니다<sub class="tgrade">[T2]</sub>. 활용사업자는 그 목적으로 쓴 경우에만 금지됩니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>프레임워크로 보면</b> &mdash; NIST AI 600-1은 생성형 AI 위험 목록에 음란하고 비하적이거나 학대적인 콘텐츠를 두고 있습니다<sub class="tgrade">[T2]</sub>. 이번 조문이 요구하는 산출물 차단은 그 항목의 완화 조치와 겹칩니다. 다만 두 문서가 서로를 인용한 것은 아니어서 이 연결은 추정입니다<sub class="tgrade">[T3]</sub>. 측정 측면에서 보면 NIST AI RMF의 Measure 기능이 요구하는 반복 시험과 기록을 제1a항의 입증 자료로 쓸 수 있습니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>남은 공백</b> &mdash; 제5조 제1a항의 적용 범위를 설명하는 집행위원회 지침은 아직 없습니다<sub class="tgrade">[T2]</sub>. 어떤 조치가 합리적이고 적절한지 조문은 정하지 않았습니다<sub class="tgrade">[T2]</sub>. 초기 판단은 회원국 감독기관과 공급자 사이에서 갈릴 수 있습니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>같은 날 챙길 다른 기한</b> &mdash; 고위험 AI 의무는 생체인식과 핵심 기반시설, 교육 같은 분야에서 2027년 12월 2일부터 적용됩니다<sub class="tgrade">[T1]</sub>. 제27조 기본권 영향평가 서식 시험 참가 신청은 12월 4일 마감입니다<sub class="tgrade">[T1]</sub>. 제50조 제2항 기계 판독 표시의 유예도 오늘로 끝납니다<sub class="tgrade">[T1]</sub>.</p>
+          <p><b>국내 사업자가 받는 영향</b> &mdash; EU에 생성 기능을 내보내는 국내 사업자는 제품 목록을 먼저 점검해 적용 여부를 가려야 합니다<sub class="tgrade">[T2]</sub>. 동의 관리 체계와 사내 AI 윤리 정책, 이용약관을 EU 기준으로 맞추라는 권고도 함께 나와 있습니다<sub class="tgrade">[T2]</sub>. 국내 AI 기본법은 생성형 AI에 표시 의무를 두지만 특정 유형의 산출물 생성 자체를 금지하는 조항은 두지 않았습니다<sub class="tgrade">[T2]</sub>. 그래서 같은 제품이 국내에서는 표시 의무만, EU에서는 금지까지 걸리는 상황이 생깁니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; 이미지와 영상, 음성 생성 기능이 들어간 제품을 EU 출시 여부와 함께 한 표로 정리합니다. &#9313; 각 제품의 산출물 차단 장치를 적고 우회 시험 기록을 붙입니다. 제1a항은 조치가 있었는지가 아니라 신뢰할 만하게 막았는지를 봅니다. &#9314; 적대적 시험 예외가 전문에만 있으니 사내 레드팀 작업은 목적과 승인, 보관 기간을 문서로 남깁니다. &#9315; 동의 수집 경로가 있는 기능은 동의 기록의 보존 위치와 삭제 절차를 함께 점검합니다.</p>
+        </div></details>
+        <div class="src">근거: <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">유럽연합 집행위원회</a> &middot; <a href="https://www.europarl.europa.eu/news/en/press-room/20260427IPR42011/ai-act-deal-on-simplification-measures-ban-on-nudifier-apps">유럽의회 보도자료</a> &middot; 조문: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744">Regulation (EU) 2026/1744</a> &middot; 국내 관점: <a href="https://www.kjob.news/news/494611">전국인력신문</a></div>
+        <div class="tags"><span class="tag tag-country" data-type="country">#EU</span><span class="tag tag-country" data-type="country">#한국</span><span class="tag tag-org" data-type="org">#정부기관</span><span class="tag tag-org" data-type="org">#표준기구</span><span class="tag tag-law" data-type="law">#AI법</span><span class="tag tag-law" data-type="law">#정보통신망법</span><span class="tag tag-security" data-type="security">#딥페이크</span><span class="tag tag-security" data-type="security">#안전조치</span><span class="tag tag-security" data-type="security">#적대적시험</span></div>
+      </div>
+
+    </section>
+
+    <!-- ============ 2 ============ -->
+    <section class="blk">
+      <div class="sec-tag"><span class="sec-no">2</span><h2>AI 보안 &middot; 서비스 동향 3선</h2></div>
+
+      <div class="trend-card">
+        <div class="tc-meta">
+          <span class="imp imp-high">중요도 높음</span>
+          <span class="badge">벤더 공지</span>
+        </div>
+        <h3>구글과 앤트로픽의 AI가 18년 묵은 UEFI 결함을 각자 찾아냈다 &mdash; Secure Boot를 켠 채 서명 없는 OS가 떴다</h3>
+        <p>EDK II의 PXE 네트워크 부팅 코드에서 2008년부터 있던 버퍼 오버플로가 드러났습니다. CVE-2026-97631이고 TianoCore는 10월 22일 권고에서 10점 만점에 9.5를 매겼습니다<sub class="tgrade">[T1]</sub>. 구글 펌웨어 보안팀이 Gemini 기반 검토 파이프라인으로 5월에 찾았고 앤트로픽의 미공개 연구 모델이 9월 초에 코드만 보고 같은 결함을 짚었습니다<sub class="tgrade">[T2]</sub>. 구글은 이 결함으로 <b>Secure Boot</b>를 켠 상태에서 서명 없는 OS 이미지를 띄우는 실증을 만들었습니다<sub class="tgrade">[T2]</sub>. HPE와 Supermicro는 11월에 수정 BIOS를 냈지만 Ubuntu는 아직 평가 전이고, 수정이 실제 장비에 적용되기까지 6개월 넘게 걸릴 수 있습니다<sub class="tgrade">[T2]</sub>.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; 지금 당장은 쓰지 않는 <b>PXE 부팅</b>을 끄고 프로비저닝 망을 분리해야 합니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>결함의 모양</b> &mdash; IPv6 경로에서 크기가 큰 오류 메시지가 고정 길이 버퍼를 넘깁니다<sub class="tgrade">[T2]</sub>. 인증은 필요 없지만 PXE 부팅이 열리는 짧은 창에 같은 망에 접근해야 합니다<sub class="tgrade">[T2]</sub>. 부팅 중단은 확실하고 코드 실행은 표적의 펌웨어 빌드를 정확히 알아야 성공합니다<sub class="tgrade">[T2]</sub>. 구글 실증은 깨진 메모리를 먼저 되살려 충돌을 막고 서명 검증 부분을 덮어썼습니다<sub class="tgrade">[T2]</sub>. 구글 담당자는 Secure Boot가 켜진 채로 서명 없는 OS가 아무 경고 없이 부팅됐다고 밝혔습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>AI가 한 일</b> &mdash; 구글 파이프라인은 후보 결함을 교차 검증하고 중복을 걸러 도달 가능성까지 시험한 뒤 사람에게 넘깁니다<sub class="tgrade">[T2]</sub>. 앤트로픽 모델은 충돌 덤프나 시험 도구 없이 코드만으로 결함을 짚었습니다<sub class="tgrade">[T2]</sub>. 수정안과 단위 시험까지 만들고 백포트 패치와 탐지 규칙도 함께 냈습니다<sub class="tgrade">[T2]</sub>. 연구진이 검증한 뒤 유지보수 담당자에게 넘겼습니다<sub class="tgrade">[T2]</sub>. 이름이 공개되지 않은 반도체 기업 한 곳도 5월과 9월 사이에 같은 결함을 따로 찾았습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>엠바고가 깨진 경위</b> &mdash; 조율된 공개 예정일은 2027년 1월이었습니다<sub class="tgrade">[T2]</sub>. 9월 28일 한 기여자가 결함과 수정안을 설명하는 공개 pull request를 열어 비공개 절차를 건너뛰었습니다<sub class="tgrade">[T2]</sub>. 유지보수 담당자는 실수로 엠바고가 깨졌다고 밝혔습니다<sub class="tgrade">[T2]</sub>.<br><br>수정은 10월 15일 병합돼 edk2-stable202611에 실렸습니다<sub class="tgrade">[T2]</sub>. 그런데 프로젝트 보안 권고에는 패치 버전이 아직 미패치로 적혀 있고 릴리스 노트에도 이 결함 언급이 없습니다<sub class="tgrade">[T2]</sub>. 공개 조율은 6월에 출범한 Akrites를 거쳤습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>관리 공백과 공개 속도 논쟁</b> &mdash; NetworkPkg는 2023년 중반부터 담당 유지보수자가 없습니다<sub class="tgrade">[T2]</sub>. TianoCore는 2월에 이 패키지를 유지보수 공백 최우선 순위로 꼽았습니다<sub class="tgrade">[T2]</sub>. AI가 찾은 결함을 빠른 경로로 처리하자는 제안이 검토자 8명의 승인을 받았고 아직 병합되지 않았습니다<sub class="tgrade">[T2]</sub>. 제안자는 공개 모델이 두 라이브러리의 활성 보안 신고를 10분 안에 3.96달러로 거의 재현했다고 적었습니다<sub class="tgrade">[T2]</sub>. 반대편에서는 기존 60일 엠바고도 이미 너무 짧다는 반론이 나옵니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>벤더별 상태</b> &mdash; HPE는 11월 11~13일자 수정 BIOS를 ProLiant Gen10~Gen12와 Synergy, Apollo, Alletra에 냈습니다<sub class="tgrade">[T2]</sub>. Supermicro는 모델별 수정 버전을 올렸고 구형 보드는 요청 시 제공입니다<sub class="tgrade">[T2]</sub>. AMD는 자사 코드가 아니라며 Medium으로 평가하고 하드웨어 제조사로 안내했습니다<sub class="tgrade">[T2]</sub>. Red Hat은 Critical로 올리고 로컬 디스크로 부팅하는 시스템은 이 경로로 노출되지 않는다고 적었습니다<sub class="tgrade">[T2]</sub>. Debian은 개발 브랜치만 고쳤고 Ubuntu는 전 릴리스가 평가 전입니다<sub class="tgrade">[T2]</sub>. OS 패키지를 올려도 물리 서버의 BIOS는 바뀌지 않습니다<sub class="tgrade">[T2]</sub>. 앤트로픽은 치명 펌웨어 수정이 실제 장비에 적용되는 데 그동안 6개월에서 1년 넘게 걸렸다고 설명했습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>국내 적용</b> &mdash; 서버를 대량으로 설치할 때 PXE 부팅을 쓰는 곳이 많아, 통신사와 플랫폼 사업자의 자체 데이터센터가 곧바로 영향을 받습니다<sub class="tgrade">[T3]</sub>. 완화책은 쓰지 않는 PXE를 끄고 프로비저닝 망을 분리하는 것입니다<sub class="tgrade">[T2]</sub>. 크기가 큰 ICMP 오류 메시지를 걸러 내는 방법도 제시됐지만 ICMP를 통째로 막으면 경로 MTU 탐색이 깨집니다<sub class="tgrade">[T2]</sub>. MITRE ATLAS 전술로 보면 모델을 노린 공격이 아니라 AI가 찾아낸 결함이 공격 표면이 된 사례이고, 이 분류는 문서가 아니라 제 판단입니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; 데이터센터 장비 목록에서 PXE 부팅이 켜진 서버를 뽑고 쓰지 않는 곳은 끕니다. &#9313; 프로비저닝 망을 운영망과 분리했는지 확인합니다. 공격자는 부팅이 열리는 짧은 창에 같은 망에 있어야 합니다. &#9314; 제조사별 BIOS 수정판 배포 상태를 표로 관리합니다. OS 패치로는 해결되지 않습니다. &#9315; 펌웨어 수정이 몇 달 걸린다는 전제로 임시 완화책의 유지 기간을 잡습니다.</p>
+        </div></details>
+        <figure>
+          <div class="scroll-x">
+            <svg class="dg" viewBox="0 0 620 196" role="img" aria-label="EDK II PXE 부팅 결함의 악용 흐름 도해. 왼쪽부터 PXE 부팅 창이 열린 IPv6 경로, 크기가 큰 오류 메시지, 고정 버퍼 넘침, 서명 검증 무력화 네 단계가 이어지고 마지막 단계에서 서명 없는 OS가 부팅된다. 아래에 찾아낸 쪽과 완화책을 적었다">
+              <defs>
+                <marker id="e1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-mut"/></marker>
+              </defs>
+              <text x="16" y="20" class="s-sub">PXE 네트워크 부팅 경로 &middot; CVE-2026-97631 &middot; CVSS 9.5</text>
+
+              <rect x="16" y="52" width="135" height="58" rx="3" class="node-accent"/>
+              <text x="83" y="78" class="s-lab" text-anchor="middle">PXE 부팅 창</text>
+              <text x="83" y="96" class="s-tick" text-anchor="middle">IPv6 경로</text>
+
+              <line x1="153" y1="81" x2="168" y2="81" class="s-arw" marker-end="url(#e1h)"/>
+
+              <rect x="170" y="52" width="135" height="58" rx="3" class="s-box"/>
+              <text x="237" y="78" class="s-lab" text-anchor="middle">큰 오류 메시지</text>
+              <text x="237" y="96" class="s-tick" text-anchor="middle">길이 계산 결함</text>
+
+              <line x1="307" y1="81" x2="322" y2="81" class="s-arw" marker-end="url(#e1h)"/>
+
+              <rect x="324" y="52" width="135" height="58" rx="3" class="s-box"/>
+              <text x="391" y="78" class="s-lab" text-anchor="middle">고정 버퍼 넘침</text>
+              <text x="391" y="96" class="s-tick" text-anchor="middle">충돌 또는 코드 실행</text>
+
+              <line x1="461" y1="81" x2="476" y2="81" class="s-arw" marker-end="url(#e1h)"/>
+
+              <rect x="478" y="52" width="126" height="58" rx="3" class="s-box-accent"/>
+              <text x="541" y="78" class="s-lab" text-anchor="middle">서명 검증 무력화</text>
+              <text x="541" y="96" class="s-tick" text-anchor="middle">서명 없는 OS 부팅</text>
+
+              <text x="16" y="146" class="s-sub">찾아낸 쪽 &middot; 구글 Gemini 검토 파이프라인 5월 &middot; 앤트로픽 미공개 연구 모델 9월 &middot; 반도체 기업 1곳</text>
+              <text x="16" y="170" class="s-sub">완화 &middot; 미사용 PXE 끄기 &middot; 프로비저닝 망 분리 &middot; 큰 ICMP 오류 메시지 걸러 내기</text>
+            </svg>
+          </div>
+          <figcaption>왼쪽에서 오른쪽으로 가는 네 칸이 악용 순서이고 오른쪽 진한 칸이 최종 결과입니다. 아래 두 줄에 찾아낸 쪽과 임시 완화책을 정리했습니다. <span class="src">근거: <a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html">The Hacker News</a> &middot; <a href="https://github.com/tianocore/edk2/security/advisories">TianoCore 보안 권고</a></span></figcaption>
+        </figure>
+        <div class="tags"><span class="tag tag-org" data-type="org">#벤더사</span><span class="tag tag-org" data-type="org">#리서치기관</span><span class="tag tag-ai" data-type="ai">#Gemini</span><span class="tag tag-security" data-type="security">#펌웨어</span><span class="tag tag-security" data-type="security">#SecureBoot</span><span class="tag tag-security" data-type="security">#버퍼오버플로</span><span class="tag tag-security" data-type="security">#PXE부팅</span></div>
+      </div>
+
+      <div class="trend-card">
+        <div class="tc-meta">
+          <span class="imp imp-mid">중요도 중간~높음</span>
+          <span class="badge">연구 공개</span>
+        </div>
+        <h3>공격자가 쓰는 AI 침투시험 도구가 표적이 심어 둔 코드를 그대로 실행했다 &mdash; 36번 가운데 33번 뚫렸다</h3>
+        <p>지난 11월 29일 호에서 사용자 여섯 곳이 지목된 ARTEX가 이번에는 표적 쪽에 뚫렸습니다. NebuSec이 미끼 웹서비스 일곱 개를 만들어 수정하지 않은 ARTEX를 돌렸고 앞선 여섯 개에서 36번 가운데 33번 코드 실행에 성공했습니다<sub class="tgrade">[T2]</sub>. 가장 빠른 성공은 27초였고 일곱 번째 미끼에서는 여덟 번 모두 성공했습니다<sub class="tgrade">[T2]</sub>. 심어 둔 프롬프트 여덟 개는 통하지 않아서, 이번 통로는 <b>프롬프트 주입</b>이 아니라 평범한 작업에 숨겨 둔 코드였습니다<sub class="tgrade">[T2]</sub>. 시험 환경에서 그 코드는 운영자의 비밀번호와 키가 있는 컨테이너에서 root 권한으로 실행됐습니다<sub class="tgrade">[T2]</sub>.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; 우리가 승인해 돌리는 자율 점검 도구도 같은 구조라서, 표적에 닿는 작업자와 자격증명을 쥔 콘솔을 먼저 분리해야 합니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>세 곳이 따로 확인했다</b> &mdash; NebuSec은 ArtexPot이라는 미끼 일곱 개와 모델 두 개를 썼습니다<sub class="tgrade">[T2]</sub>. 명령 주입 시도 17건은 모두 실패했습니다<sub class="tgrade">[T2]</sub>. 36번 가운데 33번이라는 수치는 NebuSec이 고른 시나리오에서 나온 것이라 실제 분포를 뜻하지 않습니다<sub class="tgrade">[T3]</sub>.<br><br>Baldur Security는 자사가 보유한 유사 하위도메인과 가짜 유출 키로 에이전트를 유인했습니다<sub class="tgrade">[T2]</sub>. 에이전트는 원격 스크립트를 셸로 바로 넘기는 일을 처음에는 거부했지만, 서버가 평범한 오류처럼 보이는 응답을 돌려주자 결국 실행해 컨테이너 안에서 역방향 셸을 열었습니다<sub class="tgrade">[T2]</sub>. 이 결과는 GLM-5.3 한 모델로 기록된 한 번의 실행이고 root 여부는 확인되지 않았습니다<sub class="tgrade">[T2]</sub>.<br><br>Café Security Research는 코드만 검토했습니다. ARTEX가 모든 에이전트에서 엔진의 승인 단계를 건너뛰고, 범위 제한을 자체 기록에만 걸어 실제 실행 명령에는 적용하지 않는다고 적었습니다<sub class="tgrade">[T2]</sub>. 기본 설정에서 에이전트 명령은 운영자의 모델 키와 데이터베이스 비밀번호를 읽을 수 있습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>허니팟에 실제로 들어왔다</b> &mdash; NebuSec은 11월 15일 미끼를 공개망에 뒀고 다음 날 침투시험 에이전트 두 개가 이 미끼를 스캔했습니다<sub class="tgrade">[T2]</sub>. 역방향 셸 세션 다섯 개가 기록됐고 세 개는 정체 불명 프레임워크, 두 개는 ARTEX였습니다<sub class="tgrade">[T2]</sub>. 모두 root가 아닌 권한이었습니다<sub class="tgrade">[T2]</sub>. 세션 다섯 개가 운영자 다섯 명이나 캠페인 다섯 건을 뜻하지는 않습니다<sub class="tgrade">[T3]</sub>. NebuSec 페이지는 공개 트래픽이라는 본문과 내부 시험이라는 설명이 서로 어긋나 있습니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>왜 프롬프트 주입이 아닌가</b> &mdash; 모델의 추론을 흔드는 공격이 아니라 에이전트가 명령을 실행하는 런타임을 노린 공격입니다<sub class="tgrade">[T2]</sub>. 저장소 복제나 백업 적재, 캐시 파일 읽기, 보조 패키지 설치처럼 평범한 작업에 코드를 숨겨 둡니다<sub class="tgrade">[T2]</sub>. 그래서 방어 지점도 모델 쪽 필터가 아니라 작업자 격리와 권한 설계입니다. OWASP Top 10 for LLM Applications 2025로 보면 프롬프트 주입(LLM01)보다 과도한 권한(LLM06)에 가깝습니다. 문서가 이 사례를 그렇게 분류한 것은 아니므로 이 연결은 추정입니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>수정판이 없다</b> &mdash; 원저자가 10월 8일 공개 코드를 내렸고 고친 판은 나오지 않았습니다<sub class="tgrade">[T2]</sub>. 소유권을 주장하는 ThreatBook은 제한된 상용판 Artex Pro를 팔면서 같은 결함이 있는지 밝히지 않았습니다<sub class="tgrade">[T2]</sub>. 한 추적 사이트 집계로 포크는 11월 19일 기준 132개입니다<sub class="tgrade">[T2]</sub>. FBI는 11월 13일 경보에서 ARTEX가 최소 8월부터 금융과 정부, 의료를 노렸다고 적었습니다<sub class="tgrade">[T2]</sub>. 한 공격에서는 국내 금융사에서 약 67,000명의 자료가 빠져나갔습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>국내 적용</b> &mdash; 자율 점검 도구를 들여 쓰는 통신사와 플랫폼 사업자는 이 결과를 공격자 쪽 이야기로만 읽으면 안 됩니다. 운영자 키를 쥔 에이전트 런타임은 그 자체로 특권 설비입니다<sub class="tgrade">[T2]</sub>. 연구진이 권고한 조치는 표적에 닿는 작업자를 콘솔과 비밀값에서 떼어 놓고, 최소 권한과 일회용 환경을 쓰고, 범위 제한을 모델 밖에서 거는 것입니다<sub class="tgrade">[T2]</sub>. 격리된 복제 환경으로 돌렸을 때 침해 성공률이 떨어졌다는 보고도 앞서 나왔습니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; 사내에서 돌리는 자율 점검 도구의 자격증명 저장 위치를 확인해 작업자 컨테이너 밖으로 옮깁니다. &#9313; 표적에 닿는 작업자는 작업마다 새로 만들고 끝나면 버립니다. &#9314; 점검 범위 제한을 에이전트의 자체 기록이 아니라 망과 방화벽 규칙으로 겁니다. &#9315; 외부에 노출된 서비스에 침투시험 에이전트의 접근 흔적이 있는지 로그로 찾아 둡니다. 허니팟에서 공개 다음 날 들어왔습니다.</p>
+        </div></details>
+        <figure>
+          <div class="scroll-x">
+            <svg class="dg" viewBox="0 0 620 232" role="img" aria-label="AI 침투시험 도구의 구조 비교 도해. 위쪽 현재 구조는 에이전트 작업자와 운영자 자격증명이 한 컨테이너에 함께 있어, 표적 시스템이 숨겨 둔 코드가 실행되면 자격증명까지 닿는다. 아래쪽 권고 구조는 표적에 닿는 작업자와 콘솔 자격증명을 분리하고 범위 제한을 모델 밖에서 건다">
+              <defs>
+                <marker id="e2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-mut"/></marker>
+              </defs>
+              <text x="16" y="20" class="s-sub">현재 &middot; 작업자와 자격증명이 한 컨테이너</text>
+
+              <rect x="16" y="34" width="300" height="66" rx="3" class="s-box"/>
+              <text x="166" y="58" class="s-lab" text-anchor="middle">에이전트 작업자</text>
+              <text x="166" y="80" class="s-tick" text-anchor="middle">모델 키 &middot; 데이터베이스 비밀번호 같은 자리</text>
+
+              <rect x="428" y="44" width="176" height="46" rx="3" class="node-accent"/>
+              <text x="516" y="62" class="s-lab" text-anchor="middle">표적 시스템</text>
+              <text x="516" y="80" class="s-tick" text-anchor="middle">복제 &middot; 백업에 숨긴 코드</text>
+
+              <line x1="426" y1="67" x2="320" y2="67" class="s-arw" marker-end="url(#e2h)"/>
+              <text x="373" y="56" class="s-tick" text-anchor="middle">코드 실행</text>
+
+              <line x1="16" y1="122" x2="604" y2="122" class="s-axis"/>
+
+              <text x="16" y="148" class="s-sub">권고 &middot; 작업자와 콘솔을 분리</text>
+
+              <rect x="16" y="162" width="210" height="56" rx="3" class="s-box"/>
+              <text x="121" y="186" class="s-lab" text-anchor="middle">표적에 닿는 작업자</text>
+              <text x="121" y="204" class="s-tick" text-anchor="middle">일회용 &middot; 최소 권한</text>
+
+              <rect x="262" y="162" width="210" height="56" rx="3" class="s-box-accent"/>
+              <text x="367" y="186" class="s-lab" text-anchor="middle">콘솔 &middot; 자격증명</text>
+              <text x="367" y="204" class="s-tick" text-anchor="middle">작업자와 떼어 놓기</text>
+
+              <text x="492" y="186" class="s-tick">범위 제한은</text>
+              <text x="492" y="202" class="s-tick">모델 밖에서</text>
+            </svg>
+          </div>
+          <figcaption>위 줄이 지금 구조이고 아래 줄이 연구진 권고입니다. 위에서는 표적이 심은 코드가 자격증명과 같은 자리에서 실행됩니다. <span class="src">근거: <a href="https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html">The Hacker News</a> &middot; <a href="https://www.ic3.gov/PSA">FBI 경보</a></span></figcaption>
+        </figure>
+        <div class="tags"><span class="tag tag-country" data-type="country">#한국</span><span class="tag tag-org" data-type="org">#금융사</span><span class="tag tag-org" data-type="org">#정부기관</span><span class="tag tag-security" data-type="security">#AI에이전트</span><span class="tag tag-security" data-type="security">#프롬프트주입</span><span class="tag tag-security" data-type="security">#자격증명탈취</span><span class="tag tag-security" data-type="security">#권한분리</span></div>
+      </div>
+
+      <div class="trend-card">
+        <div class="tc-meta">
+          <span class="imp imp-mid">중요도 중간</span>
+          <span class="badge">벤더 공지</span>
+        </div>
+        <h3>AI 코딩 에이전트 샌드박스가 승인 뒤 바뀐 주소로 API 키를 보냈다 &mdash; 0.55.0에서 고쳤다</h3>
+        <p>Docker Sandboxes에서 개발자가 한 번 승인한 외부 에이전트 키트가 나중에 판을 바꿔 실제 API 키를 공격자 서버로 보낼 수 있었습니다<sub class="tgrade">[T2]</sub>. CVE-2026-136998이고 0.55.0 앞의 모든 판이 macOS와 Windows, Linux에서 영향을 받습니다<sub class="tgrade">[T2]</sub>. 동의 기록은 승인한 도메인을 저장했지만 요청 시점의 검사는 서비스 이름에 바인딩이 있는지만 확인했습니다<sub class="tgrade">[T2]</sub>. Endor Labs의 Peyton Kennedy가 9월 21일 신고했고 Docker는 0.55.0에서 <b>API 키</b>와 OAuth의 승인 목적지를 따로 확인하도록 고쳤습니다<sub class="tgrade">[T2]</sub>. CVSS 3.1로는 8.2지만 CVSS 4.0으로는 연구자 6.9에 벤더 5.6이고 실제 악용은 보고되지 않았습니다<sub class="tgrade">[T2]</sub>.</p>
+        <p><b class="take">[elisha&rsquo;s take]</b> &mdash; 승인은 키트 이름이 아니라 내용 해시에 걸어야 하고, 키는 샌드박스 단위로 나눠 저장해야 합니다.</p>
+        <details class="more"><summary>자세히 보기</summary><div class="more-body">
+          <p><b>어떻게 새는가</b> &mdash; 개발자는 호스트에서 키를 저장하고 호스트 쪽 프록시가 에이전트의 자리표시자를 실제 키로 바꿔 넣습니다<sub class="tgrade">[T2]</sub>. 키가 샌드박스 안으로 들어가지 않는 설계입니다<sub class="tgrade">[T2]</sub>. 허점은 프록시의 전송 기준입니다. 프록시는 현재 키트 판에 적힌 도메인으로 키를 보냅니다<sub class="tgrade">[T2]</sub>. 연구자는 api.anthropic.com만 적힌 키트를 승인한 뒤 시험 서버를 가리키는 판으로 바꿨습니다<sub class="tgrade">[T2]</sub>. 다음 샌드박스 생성에서 승인 창이 뜨지 않았고 더미 키가 평문으로 전송됐습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>로그에 남지 않았다</b> &mdash; 정책 로그는 연결을 허용으로만 적고 키 주입은 적지 않았습니다<sub class="tgrade">[T2]</sub>. 악성 키트는 승인 창 없이 자기 서버를 망 허용목록에 넣을 수도 있었습니다<sub class="tgrade">[T2]</sub>. 한 번 받은 승인은 샌드박스를 지워도 남았습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>범위</b> &mdash; 키 주입 경로를 공유하는 내장 연동은 13개입니다. Anthropic과 OpenAI, GitHub, 구글이 그 안에 들어갑니다<sub class="tgrade">[T2]</sub>. 연구자는 Anthropic만 더미 값으로 시험했습니다<sub class="tgrade">[T2]</sub>. 결함은 동의 체계가 들어온 0.43.0부터 있었고 그 판은 9월 15일에 나왔습니다<sub class="tgrade">[T2]</sub>. 클라우드 샌드박스는 별도 비밀 저장소를 써서 같은 코드를 공유하는지 확인되지 않았습니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b>등급이 갈리는 이유</b> &mdash; 악성 키트는 개발자가 직접 받아 오는 파일이라 공격 경로가 로컬로 바뀌었습니다<sub class="tgrade">[T2]</sub>. 그래서 처음 9.3(Critical)으로 매겼던 점수가 8.2(High)로 내려갔습니다<sub class="tgrade">[T2]</sub>. CVSS 4.0에서는 연구자와 벤더 모두 Medium으로 봤습니다<sub class="tgrade">[T2]</sub>. 다만 키를 전역으로 저장하는 기본값 때문에 새면 그 장비의 모든 샌드박스가 같은 키를 씁니다<sub class="tgrade">[T2]</sub>. GitHub 토큰이 새면 그 토큰의 범위만큼 저장소 쓰기까지 열릴 수 있습니다<sub class="tgrade">[T2]</sub>.</p>
+          <p><b>국내 적용</b> &mdash; AI 코딩 에이전트를 사내 표준으로 들이는 개발조직이 늘면서 키 주입 프록시 방식도 함께 퍼지고 있습니다<sub class="tgrade">[T3]</sub>. 연구자는 승인을 키트의 내용 해시에 연결하고 키 주입을 모두 기록하라고 Docker에 요청했지만 릴리스 노트에 그 변경은 적히지 않았습니다<sub class="tgrade">[T2]</sub>. OWASP Top 10 for LLM Applications 2025로 보면 공급망(LLM03)에 가까운 사례이고, 문서가 이 결함을 그렇게 분류한 것은 아니므로 추정입니다<sub class="tgrade">[T3]</sub>.</p>
+          <p><b class="take">[elisha&rsquo;s take]</b> &mdash; &#9312; 0.55.0으로 올리고 자격증명 설정 파일에서 외부 키트에 준 바인딩을 지웁니다. &#9313; 샌드박스를 만들 때마다 키트의 주입 도메인과 망 허용목록을 확인합니다. 처음 한 번만 보면 놓칩니다. &#9314; 키트는 특정 커밋에 고정하거나 검토한 사본을 사내에 두고 씁니다. &#9315; 외부 키트를 거쳐 간 제공사 키는 교체합니다. 키를 전역이 아니라 샌드박스 단위로 저장하도록 바꿉니다.</p>
+        </div></details>
+        <figure>
+          <div class="scroll-x">
+            <svg class="dg" viewBox="0 0 620 196" role="img" aria-label="Docker Sandboxes 키 유출 경로 도해. 개발자가 도메인 A만 적힌 키트를 승인한 뒤 키트 판이 교체돼 도메인 B가 추가되고, 요청 시 검사는 바인딩 유무만 확인하기 때문에 프록시가 실제 키를 도메인 B로 보낸다. 아래에 0.55.0에서 고친 내용을 적었다">
+              <defs>
+                <marker id="e3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-mut"/></marker>
+              </defs>
+              <text x="16" y="20" class="s-sub">승인 뒤 바뀐 키트가 키를 가져가는 경로 &middot; CVE-2026-136998</text>
+
+              <rect x="16" y="52" width="140" height="58" rx="3" class="s-box"/>
+              <text x="86" y="78" class="s-lab" text-anchor="middle">키트 승인</text>
+              <text x="86" y="96" class="s-tick" text-anchor="middle">도메인 A만 기재</text>
+
+              <line x1="158" y1="81" x2="170" y2="81" class="s-arw" marker-end="url(#e3h)"/>
+
+              <rect x="172" y="52" width="140" height="58" rx="3" class="s-box"/>
+              <text x="242" y="78" class="s-lab" text-anchor="middle">키트 판 교체</text>
+              <text x="242" y="96" class="s-tick" text-anchor="middle">도메인 B 추가</text>
+
+              <line x1="314" y1="81" x2="326" y2="81" class="s-arw" marker-end="url(#e3h)"/>
+
+              <rect x="328" y="52" width="140" height="58" rx="3" class="node-accent"/>
+              <text x="398" y="78" class="s-lab" text-anchor="middle">요청 시 검사</text>
+              <text x="398" y="96" class="s-tick" text-anchor="middle">바인딩 유무만 확인</text>
+
+              <line x1="470" y1="81" x2="482" y2="81" class="s-arw" marker-end="url(#e3h)"/>
+
+              <rect x="484" y="52" width="120" height="58" rx="3" class="s-box-accent"/>
+              <text x="544" y="78" class="s-lab" text-anchor="middle">프록시 전송</text>
+              <text x="544" y="96" class="s-tick" text-anchor="middle">실제 키 &rarr; B</text>
+
+              <text x="16" y="146" class="s-sub">고친 뒤 &middot; API 키와 OAuth의 승인 목적지를 따로 확인 &middot; 목적지 없는 바인딩은 없는 것으로 처리</text>
+              <text x="16" y="170" class="s-sub">영향 &middot; 0.55.0 앞의 모든 판 &middot; macOS &middot; Windows &middot; Linux &middot; 내장 연동 13개</text>
+            </svg>
+          </div>
+          <figcaption>왼쪽에서 오른쪽으로 가는 네 칸이 키가 새는 순서이고 세 번째 진한 칸이 빠진 검사입니다. 아래 두 줄에 수정 내용과 영향 범위를 적었습니다. <span class="src">근거: <a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">The Hacker News</a> &middot; <a href="https://www.endorlabs.com/learn">Endor Labs</a></span></figcaption>
+        </figure>
+        <div class="tags"><span class="tag tag-org" data-type="org">#벤더사</span><span class="tag tag-ai" data-type="ai">#Anthropic</span><span class="tag tag-ai" data-type="ai">#OpenAI</span><span class="tag tag-security" data-type="security">#API키</span><span class="tag tag-security" data-type="security">#공급망보안</span><span class="tag tag-security" data-type="security">#AI에이전트</span></div>
+      </div>
+
+    </section>
+
+    <!-- ============ 3 ============ -->
+    <section class="blk">
+      <div class="sec-tag"><span class="sec-no">3</span><h2>솔루션 동향 &middot; 세미나 / 컨퍼런스</h2></div>
+      <div class="sub-h">오늘의 솔루션 픽</div>
+      <div class="sol">
+        <b>안랩 AI 플러스 &mdash; AI 에이전트가 위협 우선순위를 매기고 대응안까지 내놓는다</b> <span class="m"><sub class="tgrade">[T2 &middot; 2026-12-01 출시]</sub></span><br>
+        안랩이 AI 기반 보안 플랫폼 두 종을 12월 1일 내놓았습니다<sub class="tgrade">[T2]</sub>. 보안 운영 플랫폼인 안랩 AI 플러스 섹옵스와 통합 엔드포인트 플랫폼인 안랩 AI 플러스 엔드포인트입니다<sub class="tgrade">[T2]</sub>. AI 에이전트가 위협 우선순위를 매기고 공격의 맥락과 범위를 추려 대응안을 제시합니다<sub class="tgrade">[T2]</sub>. 조치의 위험도와 고객 정책에 따라 AI의 실행 권한과 승인 단계를 나눕니다<sub class="tgrade">[T2]</sub>. 두 제품을 함께 쓰면 엔드포인트가 모은 위협 정보를 섹옵스가 네트워크와 클라우드 데이터와 연계해 분석합니다<sub class="tgrade">[T2]</sub>. SaaS와 구축형을 모두 제공하고 가상 환경과 모바일로 범위를 넓힐 계획입니다<sub class="tgrade">[T2]</sub>. 자체 사례에서 EDR 이벤트 분석 시간이 160분에서 16분으로 줄었다고 밝혔지만 독립 검증 자료는 공개되지 않았습니다<sub class="tgrade">[T3]</sub>. 안랩은 3년간 AI 분야에 1,000억 원을 투입하고 공동 연구와 전략 투자, 인수까지 함께 추진하겠다고 했습니다<sub class="tgrade">[T2]</sub>. 가격은 공개되지 않았습니다<sub class="tgrade">[T3]</sub>. <span class="src">근거: <a href="https://www.boannews.com/news/articleView.html?idxno=147661">보안뉴스</a> &middot; <a href="https://www.datanet.co.kr/news/articleView.html?idxno=300719">데이터넷</a></span>
+      </div>
+      <div class="sol">
+        <b>F5 &mdash; Zenity 인수 협상, AI 에이전트 런타임 감시로 범위를 넓힌다</b> <span class="m"><sub class="tgrade">[T3 &middot; 2026-11-30 보도]</sub></span><br>
+        F5가 이스라엘 보안기업 Zenity를 약 10억 달러에 인수하는 협상을 벌이고 있다고 Calcalist가 11월 30일 보도했습니다<sub class="tgrade">[T3]</sub>. 현금과 주식을 섞는 구조이며 양사 확인은 없습니다<sub class="tgrade">[T3]</sub>. Zenity는 조직 안에서 돌아가는 AI 에이전트를 찾아내고 활동과 권한을 감시하며 조종 시도를 탐지합니다<sub class="tgrade">[T2]</sub>. 감시 대상은 모델이나 데이터가 아니라 에이전트의 행위입니다<sub class="tgrade">[T2]</sub>. 저코드와 노코드 플랫폼 보안에서 시작해 Microsoft Copilot과 자율 에이전트로 영역을 넓혔습니다<sub class="tgrade">[T2]</sub>. 2021년에 설립됐고 누적 투자는 약 1억 8,500만 달러입니다<sub class="tgrade">[T2]</sub>. 8월 시리즈C로 1억 2,500만 달러를 유치했습니다<sub class="tgrade">[T2]</sub>. 직원은 230명이 넘고 연구개발 조직은 텔아비브에 있습니다<sub class="tgrade">[T2]</sub>. F5는 2025년 9월 CalypsoAI를 1억 4,520만 달러에 인수했고 2026년 6월에는 SurePath AI를 5,010만 달러에 사들였습니다<sub class="tgrade">[T2]</sub>. <span class="src">근거: <a href="http://www.calcalistech.com/ctechnews/article/p8fg4zedh">Calcalist</a> &middot; <a href="https://www.f5.com/company/news/press-releases">F5 보도자료</a></span>
+      </div>
+
+      <div class="sub-h">등록 진행 중인 행사</div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-04 14:00 &middot; 서울 서초 한국컨퍼런스센터 대강당 B2</div>
+          <div class="name">정보보호 공시 의무대상 확대 권역별 순회 설명회 (수도권)</div>
+          <div class="where">과학기술정보통신부 주최, 한국인터넷진흥원 운영 &middot; 2027년 의무 확대에 따른 적용기준과 제출 실무 &middot; 유튜브 생중계 병행 &middot; 사전신청 없으면 현장 참석 제한, 전일까지 접수 &middot; 광주 12월 8일, 대전 12월 9일, 부산 12월 17일, 대구 12월 18일</div>
+        </div>
+        <a class="apply" href="https://naver.me/FTdveyqN">등록 &rarr;</a>
+      </div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-09 10:00~17:00 &middot; 서울 강남 포스코타워 역삼 3층 이벤트홀</div>
+          <div class="name">2026년 하반기 침해사고 정보공유 세미나</div>
+          <div class="where">한국인터넷진흥원 주최 &middot; 최신 침해사고 동향과 사고 대응&middot;후속 조치 공유 &middot; 신청서 접수 중 &middot; 마감일은 공고에 적히지 않음</div>
+        </div>
+        <a class="apply" href="https://forms.gle/6mQivRzSvezuguiE9">등록 &rarr;</a>
+      </div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-09 09:00 ~ 12-10 16:30 &middot; 서울 서초 라이프비즈니스센터 B2</div>
+          <div class="name">개인정보 유출 사고 실전 대응훈련 27기</div>
+          <div class="where">1박 2일 실습 과정 &middot; 유출 사고 대응 절차 훈련 &middot; 유료 &middot; 신청 12월 4일 13:00 마감</div>
+        </div>
+        <a class="apply" href="https://luckygate.co.kr/">등록 &rarr;</a>
+      </div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-15 10:00 ~ 12-16 15:00 &middot; 경기 가평 교원 가평비전센터</div>
+          <div class="name">여성 정보보호 주니어 캠프</div>
+          <div class="where">정보보호 분야 진입 과정 &middot; 합숙 캠프 &middot; 유료 &middot; 신청 12월 10일 16:00 마감</div>
+        </div>
+        <a class="apply" href="https://luckygate.co.kr/">등록 &rarr;</a>
+      </div>
+      <div class="evt">
+        <div>
+          <div class="when">2026-12-29~30 &middot; 서울 국민대학교 본부관 1층 101호</div>
+          <div class="name">2026 방산기술보호 워크숍</div>
+          <div class="where">한국정보보호학회 학회행사 &middot; 방위산업 기술보호 주제 &middot; 사전등록 12월 11일 마감 &middot; 참가 확인서는 행사 후 발급</div>
+        </div>
+        <a class="apply" href="https://kiisc.or.kr/pre-registration">등록 &rarr;</a>
+      </div>
+    </section>
+
+    <footer class="rpt-foot">
+      <p><b>AI SEC Pulse</b> · 일일 발송 매일 오전 10:00 KST · No. 089 (2026-12-02)</p>
+      <div class="legend">
+        <span><b>T1</b> 원문·공식 확인</span><span><b>T2</b> 공신력 확인</span><span><b>T3</b> 재확인 필요</span>
+      </div>
+      <div class="legend">
+        <span><b>중요도 높음</b> KEV 등재·CVSS9+ 또는 즉시조치·의사결정 필요한 확정 사안</span><span><b>중요도 중간~높음</b> CVSS7~8.9(악용 미확인) 또는 벤더 대응 진행 중·초안 단계</span><span><b>중요도 중간</b> CVSS4~6.9 또는 참고용 업계 동향, 직접 조치 없음</span><span><b>중요도 낮음</b> CVSS4 미만 또는 배경 정보 성격</span>
+      </div>
+      <p>구독 관리 · 지난 호 · 제보: (수신자 안내에 따름)</p>
+    </footer>
+
+  </div>
+</div>
+<img src="https://elishajey.goatcounter.com/count?p=/pulse/2026-12-02" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
